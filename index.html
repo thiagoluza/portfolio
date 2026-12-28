@@ -509,337 +509,117 @@
     }
 
 
-    .pc {
+    .mostra {
       position: relative;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
+      padding: 0 26px 34px 0;
       justify-self: center;
+      image-rendering: auto;
     }
 
-    .pc-sombra {
-      filter: drop-shadow(8px 8px 0 rgba(27, 29, 58, .28));
+    .mostra-janela {
+      display: block;
+      border: 4px solid var(--tinta);
+      background: var(--branco);
+      box-shadow: 8px 8px 0 rgba(27, 29, 58, .28);
+      color: inherit;
+      text-decoration: none;
     }
 
-    .pc-borda {
-      padding: 4px;
-      background: var(--tinta);
-      clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-    }
-
-    .pc-monitor {
-      padding: 22px 22px 16px;
-      background: #DCD3BC;
-      box-shadow: inset 0 -8px 0 #BDB295, inset 0 6px 0 #F0EADB, inset 6px 0 0 #E8E0CB, inset -6px 0 0 #C9BFA4;
-      clip-path: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
-    }
-
-    .pc-tela {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border: 8px solid #2A2A33;
-      background: #0B0B10;
-      box-shadow: 0 0 0 4px var(--tinta);
-      font-family: var(--arcade);
-    }
-
-    .pc-tela::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      background: repeating-linear-gradient(rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px);
-      pointer-events: none;
-    }
-
-    .pc-rodape {
+    .mostra-barra {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 4px solid var(--tinta);
+      background: var(--tinta);
     }
 
-    .pc-marca {
-      color: #6B6250;
-      font: 400 1.15rem/1 var(--arcade);
-      letter-spacing: .14em;
-    }
-
-    .pc-luz {
+    .mostra-barra i {
       width: 12px;
       height: 12px;
+      background: #FF5C5C;
+    }
+
+    .mostra-barra i:nth-child(2) {
+      background: var(--ouro);
+    }
+
+    .mostra-barra i:nth-child(3) {
       background: #3FBF4A;
-      box-shadow: 0 0 0 3px var(--tinta), 0 0 8px 3px rgba(63, 191, 74, .7);
     }
 
-    .pc-pe {
-      width: 26%;
-      height: 18px;
-      margin: 0 auto;
-      background: #BDB295;
-      box-shadow: inset 0 0 0 4px var(--tinta);
+    .mostra-barra span {
+      flex: 1;
+      margin-left: 6px;
+      padding: 5px 10px;
+      background: #FFFFFF;
+      color: var(--tinta);
+      font: 400 1.15rem/1 var(--arcade);
     }
 
-    .pc-gabinete {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
-      background: #DCD3BC;
-      box-shadow: inset 0 0 0 4px var(--tinta), inset 0 -10px 0 #BDB295;
+    .mostra-tela {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1424 / 740;
     }
 
-    .pc-disquete {
-      width: 34%;
-      height: 12px;
-      background: #2A2A33;
-      box-shadow: 0 0 0 3px #BDB295;
+    .mostra-cel {
+      position: absolute;
+      right: 0;
+      top: 74px;
+      width: 24%;
+      aspect-ratio: 380 / 780;
+      overflow: hidden;
+      border: 5px solid var(--tinta);
+      background: var(--tinta);
+      box-shadow: 6px 6px 0 rgba(27, 29, 58, .28);
     }
 
-    .pc-gabinete i {
-      width: 10px;
-      height: 10px;
-      margin-left: auto;
-      background: #FFB020;
-      box-shadow: 0 0 6px 2px rgba(255, 176, 32, .7);
-    }
-
-    .pc-gabinete b {
-      width: 22px;
-      height: 22px;
-      background: #BDB295;
-      box-shadow: inset 0 0 0 4px var(--tinta);
-    }
-
-    .boot {
+    .mostra-tela img,
+    .mostra-cel img {
       position: absolute;
       inset: 0;
-      z-index: 4;
-      padding: 14px 16px;
-      background: #0B0B10;
-      color: #C9F7C1;
-      font-size: 1.15rem;
-      line-height: 1.35;
-    }
-
-    .boot p {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
       opacity: 0;
+      transition: opacity .45s ease;
     }
 
-    .boot p.on {
+    .mostra img.on {
       opacity: 1;
     }
 
-    .boot .cursor {
-      display: inline-block;
-      width: 10px;
-      height: 16px;
-      background: #C9F7C1;
-      vertical-align: -2px;
-      animation: cursor 1s step-end infinite;
-    }
-
-    @keyframes cursor {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .desk {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 6%;
-      background: #1E7F7A;
-    }
-
-    .janela {
-      width: 100%;
-      max-width: 420px;
-      background: #D4D0C8;
-      box-shadow: inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #404040, 0 0 0 2px #000;
-    }
-
-    .janela-bar {
+    .mostra-abas {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      margin: 3px;
-      padding: 4px 6px;
-      background: #1B2A8C;
-      color: #FFFFFF;
-      font-size: 1.1rem;
+      margin-top: 20px;
+      padding-right: 24%;
     }
 
-    .janela-bar span:last-child {
-      width: 18px;
-      height: 16px;
-      background: #D4D0C8;
-      box-shadow: inset 1px 1px 0 #FFF, inset -1px -1px 0 #404040;
-      color: #000;
-      font-size: .9rem;
-      line-height: 16px;
-      text-align: center;
-    }
-
-    .janela-corpo {
-      display: grid;
-      gap: 10px;
-      padding: 12px 14px 14px;
-      color: #111;
-    }
-
-    .conexao {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 8px;
-      background: #1E7F7A;
-      box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #FFFFFF;
-    }
-
-    .globo {
-      flex: none;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2232%22%20height=%2216%22%20shape-rendering=%22crispEdges%22%3E%3Crect%20width=%2232%22%20height=%2216%22%20fill=%22%232F6BE0%22/%3E%3Crect%20x=%222%22%20y=%221%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2210%22%20y=%221%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2222%22%20y=%221%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%221%22%20y=%222%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%229%22%20y=%222%22%20width=%225%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2221%22%20y=%222%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2228%22%20y=%222%22%20width=%221%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%220%22%20y=%223%22%20width=%226%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%228%22%20y=%223%22%20width=%227%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2220%22%20y=%223%22%20width=%226%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2227%22%20y=%223%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%221%22%20y=%224%22%20width=%226%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%228%22%20y=%224%22%20width=%226%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2221%22%20y=%224%22%20width=%228%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%222%22%20y=%225%22%20width=%225%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%229%22%20y=%225%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2222%22%20y=%225%22%20width=%226%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%223%22%20y=%226%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2210%22%20y=%226%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2223%22%20y=%226%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%224%22%20y=%227%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2210%22%20y=%227%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2224%22%20y=%227%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%224%22%20y=%228%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2211%22%20y=%228%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2224%22%20y=%228%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%225%22%20y=%229%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2212%22%20y=%229%22%20width=%223%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2225%22%20y=%229%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%226%22%20y=%2210%22%20width=%221%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2213%22%20y=%2210%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2226%22%20y=%2210%22%20width=%221%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2214%22%20y=%2211%22%20width=%221%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2226%22%20y=%2212%22%20width=%222%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3Crect%20x=%2225%22%20y=%2213%22%20width=%224%22%20height=%221%22%20fill=%22%233FBF4A%22/%3E%3C/svg%3E") 0 0 / 112px 56px repeat-x;
-      image-rendering: pixelated;
-      box-shadow: inset -8px -6px 0 rgba(0, 0, 0, .25), 0 0 0 3px #0E2A5C;
-      animation: globo 3s linear infinite;
-    }
-
-    @keyframes globo {
-      to {
-        background-position: -112px 0;
-      }
-    }
-
-    .ico-pc {
-      flex: none;
-      width: 60px;
-      height: 52px;
-    }
-
-    .pontos {
-      display: flex;
-      gap: 6px;
-    }
-
-    .pontos i {
-      width: 8px;
-      height: 8px;
-      background: #0E3F3C;
-    }
-
-    .conectando .pontos i {
-      animation: ponto 1.2s steps(1) infinite;
-    }
-
-    .pontos i:nth-child(2) {
-      animation-delay: .2s;
-    }
-
-    .pontos i:nth-child(3) {
-      animation-delay: .4s;
-    }
-
-    .pontos i:nth-child(4) {
-      animation-delay: .6s;
-    }
-
-    .pontos i:nth-child(5) {
-      animation-delay: .8s;
-    }
-
-    @keyframes ponto {
-
-      0%,
-      30% {
-        background: #FFE35A;
-      }
-
-      31%,
-      100% {
-        background: #0E3F3C;
-      }
-    }
-
-    .conectado .pontos i {
-      background: #FFE35A;
-    }
-
-    .status {
-      min-height: 1.2em;
-      font-size: 1.15rem;
-      line-height: 1.2;
-    }
-
-    .barra {
-      height: 16px;
-      padding: 2px;
+    .mostra-abas button {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 3px solid var(--tinta);
       background: #FFFFFF;
-      box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #FFFFFF;
-    }
-
-    .barra i {
-      display: block;
-      height: 100%;
-      width: 0;
-      background: repeating-linear-gradient(90deg, #1B2A8C 0 10px, transparent 10px 12px);
-      transition: width .6s ease;
-    }
-
-    .btn-win {
-      justify-self: center;
-      display: none;
-      padding: 7px 16px;
-      background: #D4D0C8;
-      color: #000;
-      font: 400 1.2rem/1 var(--arcade);
-      text-decoration: none;
-      box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #FFFFFF, 0 0 0 2px #000;
-    }
-
-    .btn-win:hover {
-      background: #E4E0D8;
-    }
-
-    .btn-win:active {
-      box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #FFFFFF, 0 0 0 2px #000;
-    }
-
-    .conectado .btn-win {
-      display: inline-block;
-      animation: aparece .4s ease;
-    }
-
-    @keyframes aparece {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-    }
-
-    .replay {
-      position: absolute;
-      right: 8px;
-      bottom: 6px;
-      z-index: 6;
-      padding: 2px 6px;
-      border: 0;
-      background: rgba(0, 0, 0, .35);
-      color: #FFFFFF;
-      font: 400 1rem/1 var(--arcade);
+      color: var(--tinta);
+      font: 400 1.15rem/1 var(--arcade);
       cursor: pointer;
-      display: none;
     }
 
-    .pc-tela.fim .replay {
-      display: block;
+    .mostra-abas button[aria-pressed="true"] {
+      background: var(--ouro);
+    }
+
+    @media (max-width: 620px) {
+      .mostra {
+        display: none;
+      }
     }
 
     .chao {
@@ -2380,76 +2160,6 @@
         width: 60px;
       }
 
-      .pc-monitor {
-        padding: 14px 14px 10px;
-      }
-
-      .pc-tela {
-        aspect-ratio: 4 / 3;
-      }
-
-      .desk {
-        padding: 4%;
-      }
-
-      .pc-sombra {
-        filter: drop-shadow(5px 5px 0 rgba(27, 29, 58, .28));
-      }
-
-      .boot,
-      .janela-bar,
-      .status,
-      .btn-win {
-        font-size: .82rem;
-      }
-
-      .barra {
-        height: 10px;
-      }
-
-      .conexao {
-        padding: 6px;
-      }
-
-      .btn-win {
-        padding: 5px 10px;
-      }
-
-      .globo {
-        width: 32px;
-        height: 32px;
-        background-size: 64px 32px;
-      }
-
-      @keyframes globo {
-        to {
-          background-position: -64px 0;
-        }
-      }
-
-      .ico-pc {
-        width: 36px;
-        height: 31px;
-      }
-
-      .pontos {
-        gap: 4px;
-      }
-
-      .pontos i {
-        width: 6px;
-        height: 6px;
-      }
-
-      .janela-corpo {
-        padding: 6px 8px 8px;
-        gap: 6px;
-      }
-
-      .janela-bar {
-        padding: 3px 5px;
-      }
-
       .fase-tag {
         font-size: 1.1rem;
       }
@@ -2832,10 +2542,6 @@
         gap: 28px;
       }
 
-      .pc {
-        max-width: 300px;
-      }
-
       .viloes {
         gap: 16px;
       }
@@ -2973,11 +2679,6 @@
 
       .fase.trilha {
         padding-bottom: 150px;
-      }
-    }
-    @media (max-width: 620px) {
-      .hero .pc {
-        display: none;
       }
     }
     .cena-ctas .btn {
@@ -3528,83 +3229,29 @@
                 <path fill="currentColor"
                   d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>Solicitar orçamento</a>
+            <button class="btn btn-discord" type="button" data-discord aria-label="Discord: luzaa07"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>Discord</button>
             <a class="btn" href="#trabalhos">Conhecer projetos</a>
           </div>
         </div>
-        <figure class="pc" aria-label="Computador antigo conectando à internet">
-          <div class="pc-sombra">
-            <div class="pc-borda">
-              <div class="pc-monitor">
-                <div class="pc-tela" id="pc-tela">
-                  <div class="desk">
-                    <div class="janela" id="janela">
-                      <div class="janela-bar"><span id="janela-titulo">Conectando...</span><span
-                          aria-hidden="true">×</span></div>
-                      <div class="janela-corpo">
-                        <div class="conexao" aria-hidden="true"><span class="globo"></span><span
-                            class="pontos"><i></i><i></i><i></i><i></i><i></i></span><svg class="ico-pc"
-                            viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
-                            <rect x="2" y="0" width="10" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="1" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="3" y="1" width="8" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="1" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="2" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="3" y="2" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="4" y="2" width="6" height="1" fill="#3FA9F5" />
-                            <rect x="10" y="2" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="2" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="3" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="3" y="3" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="4" y="3" width="1" height="1" fill="#3FA9F5" />
-                            <rect x="5" y="3" width="1" height="1" fill="#FFFFFF" />
-                            <rect x="6" y="3" width="4" height="1" fill="#3FA9F5" />
-                            <rect x="10" y="3" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="3" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="4" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="3" y="4" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="4" y="4" width="6" height="1" fill="#3FA9F5" />
-                            <rect x="10" y="4" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="4" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="5" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="3" y="5" width="8" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="5" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="2" y="6" width="10" height="1" fill="#1B1D3A" />
-                            <rect x="5" y="7" width="4" height="1" fill="#1B1D3A" />
-                            <rect x="0" y="8" width="14" height="1" fill="#1B1D3A" />
-                            <rect x="0" y="9" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="1" y="9" width="10" height="1" fill="#E6DCC4" />
-                            <rect x="11" y="9" width="1" height="1" fill="#3FBF4A" />
-                            <rect x="12" y="9" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="13" y="9" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="0" y="10" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="1" y="10" width="1" height="1" fill="#E6DCC4" />
-                            <rect x="2" y="10" width="4" height="1" fill="#1B1D3A" />
-                            <rect x="6" y="10" width="7" height="1" fill="#E6DCC4" />
-                            <rect x="13" y="10" width="1" height="1" fill="#1B1D3A" />
-                            <rect x="0" y="11" width="14" height="1" fill="#1B1D3A" />
-                          </svg></div>
-                        <p class="status" id="status" role="status">Discando...</p>
-                        <div class="barra" aria-hidden="true"><i id="barra"></i></div>
-                        <a class="btn-win" href="#trabalhos">Ver meus trabalhos ▶</a>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="boot" id="boot" aria-hidden="true">
-                    <p>LUZA-OS v1.0</p>
-                    <p>Memória .......... OK</p>
-                    <p>Teclado .......... OK</p>
-                    <p>Modem ............ OK</p>
-                    <p>Iniciando conexão <span class="cursor"></span></p>
-                  </div>
-                  <button class="replay" id="replay" type="button" aria-label="Reconectar">↻</button>
-                </div>
-                <div class="pc-rodape"><span class="pc-marca" aria-hidden="true">LUZA</span><span class="pc-luz"
-                    aria-hidden="true"></span></div>
-              </div>
-            </div>
+        <figure class="mostra" id="mostra" aria-label="Sites que já fiz">
+          <a class="mostra-janela" href="https://airtechclima.com.br/" target="_blank" rel="noopener">
+            <span class="mostra-barra"><i></i><i></i><i></i><span>airtechclima.com.br</span></span>
+            <span class="mostra-tela">
+              <img class="on" src="img/airtech-desktop.jpg" alt="">
+              <img src="img/viniko-desktop.jpg" alt="" loading="lazy">
+              <img src="img/estampariasp-desktop.jpg" alt="" loading="lazy">
+            </span>
+          </a>
+          <div class="mostra-cel" aria-hidden="true">
+              <img class="on" src="img/airtech-mobile.jpg" alt="">
+              <img src="img/viniko-mobile.jpg" alt="" loading="lazy">
+              <img src="img/estampariasp-mobile.jpg" alt="" loading="lazy">
           </div>
-          <div class="pc-pe" aria-hidden="true"></div>
-          <div class="pc-gabinete" aria-hidden="true"><span class="pc-disquete"></span><i></i><b></b></div>
+          <div class="mostra-abas">
+            <button type="button" data-site="airtechclima.com.br" aria-pressed="true">Air Tech</button>
+            <button type="button" data-site="viniko.com.br" aria-pressed="false">Viniko</button>
+            <button type="button" data-site="estampariasp.com.br" aria-pressed="false">Estamparia SP</button>
+          </div>
         </figure>
       </div>
     </section>
@@ -4524,20 +4171,6 @@
       "Oi Thiago, quero solicitar um orçamento de site.": "Hi Thiago, I'd like a quote for a website.",
       "Solicitar orçamento": "Get a free quote",
       "Conhecer projetos": "See my work",
-      "Computador antigo conectando à internet": "Retro computer connecting to the internet",
-      "Conectando...": "Connecting...",
-      "Discando...": "Dialing...",
-      "Procurando sua empresa no Google...": "Looking up your business on Google...",
-      "Abrindo o WhatsApp...": "Opening the chat...",
-      "Ligando você aos clientes...": "Connecting you to customers...",
-      "Conectado!": "Connected!",
-      "Conexão estabelecida. Seus clientes estão a um clique.": "You're online. Customers are one click away.",
-      "Ver meus trabalhos ▶": "See my work ▶",
-      "Memória .......... OK": "Memory ........... OK",
-      "Teclado .......... OK": "Keyboard ......... OK",
-      "Modem ............ OK": "Modem ............ OK",
-      "Iniciando conexão": "Starting connection",
-      "Reconectar": "Reconnect",
       "Presença digital faz diferença.": "Your next customer is already online.",
       "Um site profissional passa credibilidade e leva o cliente até você.": "A professional website earns their trust and brings them to you.",
       "Seja encontrado no Google": "Get found on Google",
@@ -4548,6 +4181,7 @@
       "Abre em segundos no celular, até no 4G, e o cliente chega no seu WhatsApp com um toque.": "Loads in seconds, even on mobile data, and customers can message you with one tap.",
       "Sites reais, no ar. Clique e veja funcionando.": "Real websites, live right now. Click through and try them.",
       "Projetos": "Projects",
+      "Sites que já fiz": "Websites I've built",
       "Ar-condicionado": "Air conditioning",
       "Comunicação visual": "Signs and graphics",
       "Estamparia e silk-screen": "Custom printing",
@@ -4649,7 +4283,6 @@
     };
     const PT = Object.fromEntries(Object.entries(EN).map(([pt, en]) => [en, pt]));
     const ingles = () => document.documentElement.lang === 'en';
-    const tr = (pt) => ingles() && EN[pt] || pt;
     const aplicaIdioma = () => {
       const mapa = ingles() ? EN : PT;
       const troca = (txt) => {
@@ -4728,31 +4361,22 @@
     })();
 
     (() => {
-      const tela = document.getElementById('pc-tela'); if (!tela) return;
-      const boot = document.getElementById('boot'), linhas = [...boot.querySelectorAll('p')];
-      const janela = document.getElementById('janela'), status = document.getElementById('status');
-      const barra = document.getElementById('barra'), titulo = document.getElementById('janela-titulo');
-      const passos = [['Discando...', 20], ['Procurando sua empresa no Google...', 45], ['Abrindo o WhatsApp...', 75], ['Ligando você aos clientes...', 92]];
-      const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-      const fim = () => {
-        boot.style.display = 'none'; janela.classList.remove('conectando'); janela.classList.add('conectado');
-        titulo.textContent = tr('Conectado!'); status.textContent = tr('Conexão estabelecida. Seus clientes estão a um clique.'); barra.style.width = '100%';
-        tela.classList.add('fim');
+      const mostra = document.getElementById('mostra');
+      const abas = [...mostra.querySelectorAll('.mostra-abas button')];
+      const telas = ['.mostra-tela img', '.mostra-cel img'].map((q) => [...mostra.querySelectorAll(q)]);
+      const link = mostra.querySelector('.mostra-janela'), url = mostra.querySelector('.mostra-barra span');
+      let atual = 0, parado = calmo;
+      const vai = (n) => {
+        atual = n;
+        abas.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+        telas.forEach((lista) => lista.forEach((img, i) => img.classList.toggle('on', i === n)));
+        url.textContent = abas[n].dataset.site;
+        link.href = 'https://' + abas[n].dataset.site + '/';
       };
-      const roda = async () => {
-        tela.classList.remove('fim'); janela.classList.remove('conectado'); titulo.textContent = tr('Conectando...');
-        barra.style.width = '0'; status.textContent = tr('Discando...');
-        if (calmo) return fim();
-        boot.style.display = 'block'; linhas.forEach((l) => l.classList.remove('on'));
-        for (const l of linhas) { await espera(380); l.classList.add('on'); }
-        await espera(700); boot.style.display = 'none';
-        janela.classList.add('conectando');
-        for (const [txt, pct] of passos) { status.textContent = tr(txt); barra.style.width = pct + '%'; await espera(1300); }
-        fim();
-      };
-      document.getElementById('replay').addEventListener('click', roda);
-      const io = new IntersectionObserver((itens) => { if (itens[0].isIntersecting) { io.disconnect(); roda(); } }, { threshold: 0.4 });
-      io.observe(tela);
+      abas.forEach((b, n) => b.addEventListener('click', () => { parado = true; vai(n); }));
+      setInterval(() => {
+        if (!parado && !document.hidden && !mostra.matches(':hover, :focus-within')) vai((atual + 1) % abas.length);
+      }, 4500);
     })();
 
     (() => {
@@ -4778,7 +4402,7 @@
     }));
 
     (() => {
-      const sel = ['.hero-txt > *', '.pc', '.sec-head', '.vilao', '.projetos li', '.palco', '.proximo-link', '.passo', '.balcao > .item', '.itens-mes .item', '.inclusos li', '.dialogo', '.final-txt', '.ficha'];
+      const sel = ['.hero-txt > *', '.mostra', '.sec-head', '.vilao', '.projetos li', '.palco', '.proximo-link', '.passo', '.balcao > .item', '.itens-mes .item', '.inclusos li', '.dialogo', '.final-txt', '.ficha'];
       const alvos = [];
       sel.forEach((s) => document.querySelectorAll(s).forEach((el, i) => {
         if (el.classList.contains('reveal')) return;
