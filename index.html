@@ -456,6 +456,7 @@
     }
 
     .hero-txt>.jogo-sub {
+      text-wrap: balance;
       max-width: 33em;
       font-size: 1.15rem;
       color: var(--tinta);
@@ -602,57 +603,7 @@
       }
     }
 
-    .voo-balao {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 380px;
-      pointer-events: none;
-    }
-
-    .balao {
-      width: 200px;
-      transform-origin: 50% 35%;
-      will-change: transform;
-    }
-
-    .balao svg {
-      display: block;
-      width: 100%;
-    }
-
-    .fogo-balao {
-      transform-box: fill-box;
-      transform-origin: 50% 100%;
-      animation: fogo-balao .36s steps(2) infinite;
-    }
-
-    .balao.aceso .fogo-balao {
-      animation: fogo-balao-forte .2s steps(2) infinite;
-    }
-
-    @keyframes fogo-balao {
-      from {
-        transform: translateY(-1.5px) scale(.7, .6);
-      }
-
-      to {
-        transform: translateY(-1.5px) scale(.8, .8);
-      }
-    }
-
-    @keyframes fogo-balao-forte {
-      from {
-        transform: translateY(-1.5px) scale(1.1, 1.3);
-      }
-
-      to {
-        transform: translateY(-1.5px) scale(1.3, 1.7);
-      }
-    }
-
     @media (max-width: 620px) {
-      .voo-balao,
       .bando {
         display: none;
       }
@@ -666,8 +617,7 @@
 
       .nuvem,
       .bando,
-      .bando i,
-      .fogo-balao {
+      .bando i {
         animation-play-state: paused;
       }
     }
@@ -3234,51 +3184,35 @@
     }
 
     .hero {
-      padding-block: clamp(28px, 4vw, 52px) 130px;
+      padding-block: clamp(56px, 7vw, 96px) 170px;
     }
 
     .hero-in {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
+      --linha: 6.6;
+      --titulo: clamp(2.9rem, 1.4rem + 4.2vw, 5rem);
+      grid-template-columns: 390px minmax(0, calc(var(--titulo) * var(--linha)));
+      justify-content: center;
+      gap: clamp(36px, 6vw, 84px);
+    }
+
+    html[lang="en"] .hero-in {
+      --linha: 6.95;
     }
 
     .hero-txt {
-      justify-items: center;
-      gap: 16px;
-      width: 100%;
-      max-width: 720px;
-      margin-inline: auto;
-      text-align: center;
-    }
-
-    .jogo-nome {
-      color: #FFFFFF;
-      font: 400 clamp(4.2rem, 15vw, 9.4rem)/.82 var(--arcade);
-      letter-spacing: .02em;
-      white-space: nowrap;
-      text-shadow: 4px 0 0 var(--tinta), -4px 0 0 var(--tinta), 0 4px 0 var(--tinta), 0 -4px 0 var(--tinta), 4px 4px 0 var(--tinta), -4px 4px 0 var(--tinta), 4px -4px 0 var(--tinta), -4px -4px 0 var(--tinta), 4px 10px 0 var(--tinta), -4px 10px 0 var(--tinta), 0 10px 0 var(--tinta);
-    }
-
-    .jogo-nome b {
-      color: var(--ouro);
-      font-weight: 400;
+      order: 2;
+      gap: 20px;
     }
 
     .hero h1 {
-      margin-top: 8px;
-      font-size: clamp(2.1rem, 1.5rem + 2vw, 3.1rem);
-    }
-
-    .hero-txt > .jogo-sub {
-      max-width: none;
-      font-weight: 500;
+      font-size: var(--titulo);
+      line-height: .98;
     }
 
     .menu {
       display: grid;
-      width: min(100%, 370px);
-      margin-top: 6px;
-      padding: 10px;
+      width: 100%;
+      padding: 12px;
       border: 4px solid #FFFFFF;
       outline: 4px solid var(--tinta);
       background: var(--tinta);
@@ -3291,12 +3225,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 46px;
-      padding: 6px 14px 6px 46px;
+      min-height: 58px;
+      padding: 8px 14px 8px 50px;
       border: 0;
       background: none;
       color: #FFFFFF;
-      font: 400 1.75rem/1 var(--arcade);
+      font: 400 2rem/1 var(--arcade);
       text-align: left;
       text-decoration: none;
       cursor: pointer;
@@ -3350,38 +3284,41 @@
       outline-offset: -3px;
     }
 
-    .voo-balao {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      display: block;
-      min-height: 0;
+    @media (max-width: 960px) {
+      .hero-in {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-txt {
+        order: 0;
+      }
+
+      .menu {
+        max-width: 420px;
+        justify-self: center;
+      }
     }
 
-    .balao {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 130px;
-    }
-
-    @media (max-width: 1100px) {
-      .voo-balao {
-        display: none;
+    @media (min-width: 621px) and (max-width: 960px) {
+      .hero-txt {
+        justify-items: center;
+        text-align: center;
       }
     }
 
     @media (max-width: 620px) {
+      .hero-in {
+        gap: 26px;
+      }
+
+      .menu a,
+      .menu button {
+        min-height: 48px;
+        font-size: 1.75rem;
+      }
+
       .hero {
-        padding-block: 30px 96px;
-      }
-
-      .jogo-nome {
-        text-shadow: 3px 0 0 var(--tinta), -3px 0 0 var(--tinta), 0 3px 0 var(--tinta), 0 -3px 0 var(--tinta), 3px 3px 0 var(--tinta), -3px 3px 0 var(--tinta), 3px -3px 0 var(--tinta), -3px -3px 0 var(--tinta), 0 7px 0 var(--tinta), 3px 7px 0 var(--tinta), -3px 7px 0 var(--tinta);
-      }
-
-      html[lang="en"] .hero h1 {
-        max-width: 7.6em;
+        padding-block: 34px 104px;
       }
 
       .hero-txt > .jogo-sub {
@@ -3442,22 +3379,18 @@
       </div>
       <div class="wrap hero-in">
         <div class="hero-txt">
-          <p class="jogo-nome" aria-hidden="true">THIAGO <b>LUZA</b></p>
           <h1>Sites que levam sua empresa para a <span class="destaque">próxima fase.</span></h1>
           <p class="jogo-sub">Crio sites sob medida, e você fala direto comigo do começo ao fim.</p>
-          <nav class="menu" id="menu" aria-label="Menu inicial">
-            <a class="on" href="#viloes">Iniciar</a>
-            <a href="#trabalhos">Ver projetos</a>
-            <a class="menu-zap" data-wa="Oi Thiago, quero solicitar um orçamento de site." href="#contato" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor"
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>Pedir orçamento</a>
-            <button class="menu-discord" type="button" data-discord aria-label="Discord: luzaa07"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>Discord</button>
-          </nav>
         </div>
-        <div class="voo-balao" aria-hidden="true">
-          <div class="balao" id="balao"><svg viewBox="0 0 40 64" shape-rendering="crispEdges" aria-hidden="true"><rect x="16" y="0" width="8" height="1" fill="#1B1D3A"/><rect x="12" y="1" width="4" height="1" fill="#1B1D3A"/><rect x="16" y="1" width="1" height="1" fill="#FF6B5E"/><rect x="17" y="1" width="1" height="1" fill="#E8483F"/><rect x="18" y="1" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="1" width="2" height="1" fill="#E8483F"/><rect x="24" y="1" width="4" height="1" fill="#1B1D3A"/><rect x="10" y="2" width="2" height="1" fill="#1B1D3A"/><rect x="12" y="2" width="2" height="1" fill="#FFFFFF"/><rect x="14" y="2" width="2" height="1" fill="#FF6B5E"/><rect x="16" y="2" width="2" height="1" fill="#E8483F"/><rect x="18" y="2" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="2" width="4" height="1" fill="#E8483F"/><rect x="26" y="2" width="2" height="1" fill="#DCC6A0"/><rect x="28" y="2" width="2" height="1" fill="#1B1D3A"/><rect x="9" y="3" width="1" height="1" fill="#1B1D3A"/><rect x="10" y="3" width="3" height="1" fill="#FFFFFF"/><rect x="13" y="3" width="2" height="1" fill="#FF6B5E"/><rect x="15" y="3" width="2" height="1" fill="#E8483F"/><rect x="17" y="3" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="3" width="4" height="1" fill="#E8483F"/><rect x="27" y="3" width="3" height="1" fill="#DCC6A0"/><rect x="30" y="3" width="1" height="1" fill="#1B1D3A"/><rect x="7" y="4" width="2" height="1" fill="#1B1D3A"/><rect x="9" y="4" width="3" height="1" fill="#FFFFFF"/><rect x="12" y="4" width="2" height="1" fill="#FF6B5E"/><rect x="14" y="4" width="3" height="1" fill="#E8483F"/><rect x="17" y="4" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="4" width="4" height="1" fill="#E8483F"/><rect x="27" y="4" width="1" height="1" fill="#B92F33"/><rect x="28" y="4" width="3" height="1" fill="#DCC6A0"/><rect x="31" y="4" width="2" height="1" fill="#1B1D3A"/><rect x="6" y="5" width="1" height="1" fill="#1B1D3A"/><rect x="7" y="5" width="1" height="1" fill="#FF6B5E"/><rect x="8" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="11" y="5" width="3" height="1" fill="#FF6B5E"/><rect x="14" y="5" width="3" height="1" fill="#E8483F"/><rect x="17" y="5" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="5" width="5" height="1" fill="#E8483F"/><rect x="28" y="5" width="1" height="1" fill="#B92F33"/><rect x="29" y="5" width="3" height="1" fill="#DCC6A0"/><rect x="32" y="5" width="1" height="1" fill="#B92F33"/><rect x="33" y="5" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="6" width="1" height="1" fill="#1B1D3A"/><rect x="6" y="6" width="1" height="1" fill="#FF6B5E"/><rect x="7" y="6" width="4" height="1" fill="#FFFFFF"/><rect x="11" y="6" width="2" height="1" fill="#FF6B5E"/><rect x="13" y="6" width="4" height="1" fill="#E8483F"/><rect x="17" y="6" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="6" width="6" height="1" fill="#E8483F"/><rect x="29" y="6" width="4" height="1" fill="#DCC6A0"/><rect x="33" y="6" width="1" height="1" fill="#B92F33"/><rect x="34" y="6" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="7" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="7" width="1" height="1" fill="#FF6B5E"/><rect x="6" y="7" width="4" height="1" fill="#FFFFFF"/><rect x="10" y="7" width="3" height="1" fill="#FF6B5E"/><rect x="13" y="7" width="4" height="1" fill="#E8483F"/><rect x="17" y="7" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="7" width="6" height="1" fill="#E8483F"/><rect x="29" y="7" width="1" height="1" fill="#B92F33"/><rect x="30" y="7" width="4" height="1" fill="#DCC6A0"/><rect x="34" y="7" width="1" height="1" fill="#B92F33"/><rect x="35" y="7" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="8" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="8" width="5" height="1" fill="#FFFFFF"/><rect x="10" y="8" width="3" height="1" fill="#FF6B5E"/><rect x="13" y="8" width="3" height="1" fill="#E8483F"/><rect x="16" y="8" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="8" width="5" height="1" fill="#E8483F"/><rect x="29" y="8" width="1" height="1" fill="#B92F33"/><rect x="30" y="8" width="5" height="1" fill="#DCC6A0"/><rect x="35" y="8" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="9" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="9" width="1" height="1" fill="#FF6B5E"/><rect x="5" y="9" width="4" height="1" fill="#FFFFFF"/><rect x="9" y="9" width="3" height="1" fill="#FF6B5E"/><rect x="12" y="9" width="4" height="1" fill="#E8483F"/><rect x="16" y="9" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="9" width="6" height="1" fill="#E8483F"/><rect x="30" y="9" width="1" height="1" fill="#B92F33"/><rect x="31" y="9" width="4" height="1" fill="#DCC6A0"/><rect x="35" y="9" width="1" height="1" fill="#B92F33"/><rect x="36" y="9" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="10" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="10" width="1" height="1" fill="#FF6B5E"/><rect x="4" y="10" width="5" height="1" fill="#FFFFFF"/><rect x="9" y="10" width="3" height="1" fill="#FF6B5E"/><rect x="12" y="10" width="4" height="1" fill="#E8483F"/><rect x="16" y="10" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="10" width="6" height="1" fill="#E8483F"/><rect x="30" y="10" width="1" height="1" fill="#B92F33"/><rect x="31" y="10" width="5" height="1" fill="#DCC6A0"/><rect x="36" y="10" width="1" height="1" fill="#B92F33"/><rect x="37" y="10" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="11" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="11" width="1" height="1" fill="#FF6B5E"/><rect x="4" y="11" width="5" height="1" fill="#FFFFFF"/><rect x="9" y="11" width="3" height="1" fill="#FF6B5E"/><rect x="12" y="11" width="4" height="1" fill="#E8483F"/><rect x="16" y="11" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="11" width="7" height="1" fill="#E8483F"/><rect x="31" y="11" width="5" height="1" fill="#DCC6A0"/><rect x="36" y="11" width="1" height="1" fill="#B92F33"/><rect x="37" y="11" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="12" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="12" width="1" height="1" fill="#FF6B5E"/><rect x="3" y="12" width="5" height="1" fill="#FFFFFF"/><rect x="8" y="12" width="4" height="1" fill="#FF6B5E"/><rect x="12" y="12" width="4" height="1" fill="#E8483F"/><rect x="16" y="12" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="12" width="7" height="1" fill="#E8483F"/><rect x="31" y="12" width="1" height="1" fill="#B92F33"/><rect x="32" y="12" width="5" height="1" fill="#DCC6A0"/><rect x="37" y="12" width="1" height="1" fill="#B92F33"/><rect x="38" y="12" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="13" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="13" width="1" height="1" fill="#FF6B5E"/><rect x="3" y="13" width="5" height="1" fill="#FFFFFF"/><rect x="8" y="13" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="13" width="5" height="1" fill="#E8483F"/><rect x="16" y="13" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="13" width="7" height="1" fill="#E8483F"/><rect x="31" y="13" width="1" height="1" fill="#B92F33"/><rect x="32" y="13" width="5" height="1" fill="#DCC6A0"/><rect x="37" y="13" width="1" height="1" fill="#B92F33"/><rect x="38" y="13" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="14" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="14" width="1" height="1" fill="#FF6B5E"/><rect x="3" y="14" width="5" height="1" fill="#FFFFFF"/><rect x="8" y="14" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="14" width="5" height="1" fill="#E8483F"/><rect x="16" y="14" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="14" width="7" height="1" fill="#E8483F"/><rect x="31" y="14" width="1" height="1" fill="#B92F33"/><rect x="32" y="14" width="5" height="1" fill="#DCC6A0"/><rect x="37" y="14" width="1" height="1" fill="#B92F33"/><rect x="38" y="14" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="15" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="15" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="15" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="15" width="5" height="1" fill="#E8483F"/><rect x="16" y="15" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="15" width="7" height="1" fill="#E8483F"/><rect x="31" y="15" width="1" height="1" fill="#B92F33"/><rect x="32" y="15" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="15" width="1" height="1" fill="#1B1D3A"/><rect x="0" y="16" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="16" width="1" height="1" fill="#FF6B5E"/><rect x="2" y="16" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="16" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="16" width="5" height="1" fill="#E8483F"/><rect x="16" y="16" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="16" width="7" height="1" fill="#E8483F"/><rect x="31" y="16" width="1" height="1" fill="#B92F33"/><rect x="32" y="16" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="16" width="1" height="1" fill="#B92F33"/><rect x="39" y="16" width="1" height="1" fill="#1B1D3A"/><rect x="0" y="17" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="17" width="1" height="1" fill="#FF6B5E"/><rect x="2" y="17" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="17" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="17" width="5" height="1" fill="#E8483F"/><rect x="16" y="17" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="17" width="8" height="1" fill="#E8483F"/><rect x="32" y="17" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="17" width="1" height="1" fill="#B92F33"/><rect x="39" y="17" width="1" height="1" fill="#1B1D3A"/><rect x="0" y="18" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="18" width="1" height="1" fill="#FF6B5E"/><rect x="2" y="18" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="18" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="18" width="5" height="1" fill="#E8483F"/><rect x="16" y="18" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="18" width="8" height="1" fill="#E8483F"/><rect x="32" y="18" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="18" width="1" height="1" fill="#B92F33"/><rect x="39" y="18" width="1" height="1" fill="#1B1D3A"/><rect x="0" y="19" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="19" width="1" height="1" fill="#FF6B5E"/><rect x="2" y="19" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="19" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="19" width="5" height="1" fill="#E8483F"/><rect x="16" y="19" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="19" width="8" height="1" fill="#E8483F"/><rect x="32" y="19" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="19" width="1" height="1" fill="#B92F33"/><rect x="39" y="19" width="1" height="1" fill="#1B1D3A"/><rect x="0" y="20" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="20" width="1" height="1" fill="#FF6B5E"/><rect x="2" y="20" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="20" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="20" width="5" height="1" fill="#E8483F"/><rect x="16" y="20" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="20" width="7" height="1" fill="#E8483F"/><rect x="31" y="20" width="1" height="1" fill="#B92F33"/><rect x="32" y="20" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="20" width="1" height="1" fill="#B92F33"/><rect x="39" y="20" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="21" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="21" width="6" height="1" fill="#FFFFFF"/><rect x="8" y="21" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="21" width="5" height="1" fill="#E8483F"/><rect x="16" y="21" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="21" width="7" height="1" fill="#E8483F"/><rect x="31" y="21" width="1" height="1" fill="#B92F33"/><rect x="32" y="21" width="6" height="1" fill="#DCC6A0"/><rect x="38" y="21" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="22" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="22" width="4" height="1" fill="#FFE27A"/><rect x="6" y="22" width="2" height="1" fill="#FFFFFF"/><rect x="8" y="22" width="3" height="1" fill="#FF6B5E"/><rect x="11" y="22" width="5" height="1" fill="#E8483F"/><rect x="16" y="22" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="22" width="7" height="1" fill="#E8483F"/><rect x="31" y="22" width="1" height="1" fill="#B92F33"/><rect x="32" y="22" width="2" height="1" fill="#DCC6A0"/><rect x="34" y="22" width="4" height="1" fill="#D9A21E"/><rect x="38" y="22" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="23" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="23" width="9" height="1" fill="#FFE27A"/><rect x="11" y="23" width="3" height="1" fill="#FFD23F"/><rect x="14" y="23" width="2" height="1" fill="#E8483F"/><rect x="16" y="23" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="23" width="2" height="1" fill="#E8483F"/><rect x="26" y="23" width="5" height="1" fill="#FFD23F"/><rect x="31" y="23" width="7" height="1" fill="#D9A21E"/><rect x="38" y="23" width="1" height="1" fill="#1B1D3A"/><rect x="1" y="24" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="24" width="29" height="1" fill="#FFD23F"/><rect x="31" y="24" width="7" height="1" fill="#D9A21E"/><rect x="38" y="24" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="25" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="25" width="28" height="1" fill="#FFD23F"/><rect x="31" y="25" width="6" height="1" fill="#D9A21E"/><rect x="37" y="25" width="1" height="1" fill="#1B1D3A"/><rect x="2" y="26" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="26" width="1" height="1" fill="#E8483F"/><rect x="4" y="26" width="3" height="1" fill="#FFF1D6"/><rect x="7" y="26" width="23" height="1" fill="#FFD23F"/><rect x="30" y="26" width="3" height="1" fill="#D9A21E"/><rect x="33" y="26" width="3" height="1" fill="#DCC6A0"/><rect x="36" y="26" width="1" height="1" fill="#B92F33"/><rect x="37" y="26" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="27" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="27" width="5" height="1" fill="#FFF1D6"/><rect x="9" y="27" width="6" height="1" fill="#E8483F"/><rect x="15" y="27" width="10" height="1" fill="#FFD23F"/><rect x="25" y="27" width="5" height="1" fill="#E8483F"/><rect x="30" y="27" width="1" height="1" fill="#B92F33"/><rect x="31" y="27" width="5" height="1" fill="#DCC6A0"/><rect x="36" y="27" width="1" height="1" fill="#1B1D3A"/><rect x="3" y="28" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="28" width="1" height="1" fill="#E8483F"/><rect x="5" y="28" width="5" height="1" fill="#FFF1D6"/><rect x="10" y="28" width="6" height="1" fill="#E8483F"/><rect x="16" y="28" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="28" width="6" height="1" fill="#E8483F"/><rect x="30" y="28" width="5" height="1" fill="#DCC6A0"/><rect x="35" y="28" width="1" height="1" fill="#B92F33"/><rect x="36" y="28" width="1" height="1" fill="#1B1D3A"/><rect x="4" y="29" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="29" width="5" height="1" fill="#FFF1D6"/><rect x="10" y="29" width="6" height="1" fill="#E8483F"/><rect x="16" y="29" width="8" height="1" fill="#FFF1D6"/><rect x="24" y="29" width="5" height="1" fill="#E8483F"/><rect x="29" y="29" width="1" height="1" fill="#B92F33"/><rect x="30" y="29" width="5" height="1" fill="#DCC6A0"/><rect x="35" y="29" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="30" width="1" height="1" fill="#1B1D3A"/><rect x="6" y="30" width="4" height="1" fill="#FFF1D6"/><rect x="10" y="30" width="7" height="1" fill="#E8483F"/><rect x="17" y="30" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="30" width="6" height="1" fill="#E8483F"/><rect x="29" y="30" width="1" height="1" fill="#B92F33"/><rect x="30" y="30" width="4" height="1" fill="#DCC6A0"/><rect x="34" y="30" width="1" height="1" fill="#1B1D3A"/><rect x="5" y="31" width="1" height="1" fill="#1B1D3A"/><rect x="6" y="31" width="1" height="1" fill="#E8483F"/><rect x="7" y="31" width="4" height="1" fill="#FFF1D6"/><rect x="11" y="31" width="6" height="1" fill="#E8483F"/><rect x="17" y="31" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="31" width="6" height="1" fill="#E8483F"/><rect x="29" y="31" width="4" height="1" fill="#DCC6A0"/><rect x="33" y="31" width="1" height="1" fill="#B92F33"/><rect x="34" y="31" width="1" height="1" fill="#1B1D3A"/><rect x="6" y="32" width="1" height="1" fill="#1B1D3A"/><rect x="7" y="32" width="4" height="1" fill="#FFF1D6"/><rect x="11" y="32" width="6" height="1" fill="#E8483F"/><rect x="17" y="32" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="32" width="5" height="1" fill="#E8483F"/><rect x="28" y="32" width="1" height="1" fill="#B92F33"/><rect x="29" y="32" width="4" height="1" fill="#DCC6A0"/><rect x="33" y="32" width="1" height="1" fill="#1B1D3A"/><rect x="7" y="33" width="1" height="1" fill="#1B1D3A"/><rect x="8" y="33" width="4" height="1" fill="#FFF1D6"/><rect x="12" y="33" width="5" height="1" fill="#E8483F"/><rect x="17" y="33" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="33" width="5" height="1" fill="#E8483F"/><rect x="28" y="33" width="4" height="1" fill="#DCC6A0"/><rect x="32" y="33" width="1" height="1" fill="#1B1D3A"/><rect x="7" y="34" width="1" height="1" fill="#1B1D3A"/><rect x="8" y="34" width="1" height="1" fill="#E8483F"/><rect x="9" y="34" width="3" height="1" fill="#FFF1D6"/><rect x="12" y="34" width="5" height="1" fill="#E8483F"/><rect x="17" y="34" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="34" width="4" height="1" fill="#E8483F"/><rect x="27" y="34" width="1" height="1" fill="#B92F33"/><rect x="28" y="34" width="3" height="1" fill="#DCC6A0"/><rect x="31" y="34" width="1" height="1" fill="#B92F33"/><rect x="32" y="34" width="1" height="1" fill="#1B1D3A"/><rect x="8" y="35" width="1" height="1" fill="#1B1D3A"/><rect x="9" y="35" width="4" height="1" fill="#FFF1D6"/><rect x="13" y="35" width="4" height="1" fill="#E8483F"/><rect x="17" y="35" width="6" height="1" fill="#FFF1D6"/><rect x="23" y="35" width="4" height="1" fill="#E8483F"/><rect x="27" y="35" width="4" height="1" fill="#DCC6A0"/><rect x="31" y="35" width="1" height="1" fill="#1B1D3A"/><rect x="9" y="36" width="1" height="1" fill="#1B1D3A"/><rect x="10" y="36" width="3" height="1" fill="#FFF1D6"/><rect x="13" y="36" width="5" height="1" fill="#E8483F"/><rect x="18" y="36" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="36" width="4" height="1" fill="#E8483F"/><rect x="26" y="36" width="1" height="1" fill="#B92F33"/><rect x="27" y="36" width="3" height="1" fill="#DCC6A0"/><rect x="30" y="36" width="1" height="1" fill="#1B1D3A"/><rect x="10" y="37" width="1" height="1" fill="#1B1D3A"/><rect x="11" y="37" width="3" height="1" fill="#FFF1D6"/><rect x="14" y="37" width="4" height="1" fill="#E8483F"/><rect x="18" y="37" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="37" width="4" height="1" fill="#E8483F"/><rect x="26" y="37" width="3" height="1" fill="#DCC6A0"/><rect x="29" y="37" width="1" height="1" fill="#1B1D3A"/><rect x="11" y="38" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="38" width="2" height="1" fill="#FFF1D6"/><rect x="14" y="38" width="4" height="1" fill="#E8483F"/><rect x="18" y="38" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="38" width="3" height="1" fill="#E8483F"/><rect x="25" y="38" width="1" height="1" fill="#B92F33"/><rect x="26" y="38" width="2" height="1" fill="#DCC6A0"/><rect x="28" y="38" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="39" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="39" width="2" height="1" fill="#FFF1D6"/><rect x="15" y="39" width="3" height="1" fill="#E8483F"/><rect x="18" y="39" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="39" width="3" height="1" fill="#E8483F"/><rect x="25" y="39" width="2" height="1" fill="#DCC6A0"/><rect x="27" y="39" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="40" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="40" width="2" height="1" fill="#FFF1D6"/><rect x="16" y="40" width="2" height="1" fill="#E8483F"/><rect x="18" y="40" width="4" height="1" fill="#FFF1D6"/><rect x="22" y="40" width="2" height="1" fill="#E8483F"/><rect x="24" y="40" width="2" height="1" fill="#DCC6A0"/><rect x="26" y="40" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="41" width="12" height="1" fill="#1B1D3A"/><rect x="14" y="42" width="12" height="1" fill="#1B1D3A"/><rect x="14" y="43" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="43" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="44" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="44" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="45" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="45" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="46" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="46" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="47" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="47" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="48" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="48" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="49" width="1" height="1" fill="#1B1D3A"/><rect x="18" y="49" width="4" height="1" fill="#1B1D3A"/><rect x="25" y="49" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="50" width="1" height="1" fill="#1B1D3A"/><rect x="17" y="50" width="1" height="1" fill="#1B1D3A"/><rect x="18" y="50" width="4" height="1" fill="#2B46FF"/><rect x="22" y="50" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="50" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="51" width="1" height="1" fill="#1B1D3A"/><rect x="16" y="51" width="1" height="1" fill="#1B1D3A"/><rect x="17" y="51" width="6" height="1" fill="#2B46FF"/><rect x="23" y="51" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="51" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="52" width="1" height="1" fill="#1B1D3A"/><rect x="16" y="52" width="1" height="1" fill="#1B1D3A"/><rect x="17" y="52" width="6" height="1" fill="#2B46FF"/><rect x="23" y="52" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="52" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="53" width="1" height="1" fill="#1B1D3A"/><rect x="16" y="53" width="1" height="1" fill="#1B1D3A"/><rect x="17" y="53" width="6" height="1" fill="#F2B98A"/><rect x="23" y="53" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="53" width="1" height="1" fill="#1B1D3A"/><rect x="14" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="16" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="17" y="54" width="1" height="1" fill="#F2B98A"/><rect x="18" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="19" y="54" width="2" height="1" fill="#F2B98A"/><rect x="21" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="22" y="54" width="1" height="1" fill="#F2B98A"/><rect x="23" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="25" y="54" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="55" width="16" height="1" fill="#1B1D3A"/><rect x="12" y="56" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="56" width="14" height="1" fill="#C98A4B"/><rect x="27" y="56" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="57" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="57" width="14" height="1" fill="#C98A4B"/><rect x="27" y="57" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="58" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="58" width="1" height="1" fill="#A8662F"/><rect x="14" y="58" width="2" height="1" fill="#8A5428"/><rect x="16" y="58" width="2" height="1" fill="#A8662F"/><rect x="18" y="58" width="2" height="1" fill="#8A5428"/><rect x="20" y="58" width="2" height="1" fill="#A8662F"/><rect x="22" y="58" width="2" height="1" fill="#8A5428"/><rect x="24" y="58" width="2" height="1" fill="#A8662F"/><rect x="26" y="58" width="1" height="1" fill="#8A5428"/><rect x="27" y="58" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="59" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="59" width="1" height="1" fill="#A8662F"/><rect x="14" y="59" width="2" height="1" fill="#8A5428"/><rect x="16" y="59" width="2" height="1" fill="#A8662F"/><rect x="18" y="59" width="2" height="1" fill="#8A5428"/><rect x="20" y="59" width="2" height="1" fill="#A8662F"/><rect x="22" y="59" width="2" height="1" fill="#8A5428"/><rect x="24" y="59" width="2" height="1" fill="#A8662F"/><rect x="26" y="59" width="1" height="1" fill="#8A5428"/><rect x="27" y="59" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="60" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="60" width="1" height="1" fill="#8A5428"/><rect x="14" y="60" width="2" height="1" fill="#A8662F"/><rect x="16" y="60" width="2" height="1" fill="#8A5428"/><rect x="18" y="60" width="2" height="1" fill="#A8662F"/><rect x="20" y="60" width="2" height="1" fill="#8A5428"/><rect x="22" y="60" width="2" height="1" fill="#A8662F"/><rect x="24" y="60" width="2" height="1" fill="#8A5428"/><rect x="26" y="60" width="1" height="1" fill="#A8662F"/><rect x="27" y="60" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="61" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="61" width="1" height="1" fill="#8A5428"/><rect x="14" y="61" width="2" height="1" fill="#A8662F"/><rect x="16" y="61" width="2" height="1" fill="#8A5428"/><rect x="18" y="61" width="2" height="1" fill="#A8662F"/><rect x="20" y="61" width="2" height="1" fill="#8A5428"/><rect x="22" y="61" width="2" height="1" fill="#A8662F"/><rect x="24" y="61" width="2" height="1" fill="#8A5428"/><rect x="26" y="61" width="1" height="1" fill="#A8662F"/><rect x="27" y="61" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="62" width="1" height="1" fill="#1B1D3A"/><rect x="13" y="62" width="1" height="1" fill="#A8662F"/><rect x="14" y="62" width="2" height="1" fill="#8A5428"/><rect x="16" y="62" width="2" height="1" fill="#A8662F"/><rect x="18" y="62" width="2" height="1" fill="#8A5428"/><rect x="20" y="62" width="2" height="1" fill="#A8662F"/><rect x="22" y="62" width="2" height="1" fill="#8A5428"/><rect x="24" y="62" width="2" height="1" fill="#A8662F"/><rect x="26" y="62" width="1" height="1" fill="#8A5428"/><rect x="27" y="62" width="1" height="1" fill="#1B1D3A"/><rect x="12" y="63" width="16" height="1" fill="#1B1D3A"/><g class="fogo-balao"><rect x="17" y="44" width="6" height="2" fill="#FF8A2B"/><rect x="18" y="43" width="4" height="4" fill="#FF8A2B"/><rect x="19" y="44" width="2" height="4" fill="#FFD23F"/></g></svg></div>
-        </div>
+        <nav class="menu" id="menu" aria-label="Menu inicial">
+          <a class="on" href="#viloes">Iniciar</a>
+          <a href="#trabalhos">Ver projetos</a>
+          <a class="menu-zap" data-wa="Oi Thiago, quero solicitar um orçamento de site." href="#contato" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor"
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>Pedir orçamento</a>
+          <button class="menu-discord" type="button" data-discord aria-label="Discord: luzaa07"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>Discord</button>
+        </nav>
       </div>
     </section>
     <div class="chao" aria-hidden="true"></div>
@@ -4542,8 +4475,6 @@
       else window.open(waLink(texto), '_blank', 'noopener');
     });
 
-    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     (() => {
       const links = [...document.querySelectorAll('.hud-nav a')];
       const xp = document.getElementById('xp');
@@ -4579,46 +4510,6 @@
     })();
 
     (() => {
-      const balao = document.getElementById('balao'), area = balao.parentElement, hero = area.closest('.hero');
-      if (calmo) { balao.style.left = '82%'; balao.style.top = '70px'; return; }
-      const centro = hero.querySelector('.hero-txt');
-      let mouse = null, x = null, y = null, vx = 0, vy = 0, sobe = 0, antes = 0, visivel = true, quadro = 0;
-      const limita = (v, a, b) => Math.max(a, Math.min(b, v));
-      const anda = (t) => {
-        const dt = Math.min(2, (t - antes) / 16.7 || 1); antes = t;
-        const h = hero.getBoundingClientRect();
-        const lb = balao.offsetWidth, ab = balao.offsetHeight;
-        const c = centro.getBoundingClientRect();
-        const meio = [c.left - h.left - lb - 24, c.right - h.left + 24], dir = h.width - lb - 28;
-        let ax = Math.min(dir, meio[1] + (dir - meio[1]) * .55), ay = 70;
-        if (mouse) {
-          ax = limita(mouse.x - h.left - lb / 2, 20, dir);
-          ay = limita(mouse.y - h.top - ab / 2, 14, h.height - ab - 60);
-          if (ax > meio[0] && ax < meio[1]) ax = x + lb / 2 < h.width / 2 ? Math.max(20, meio[0]) : Math.min(dir, meio[1]);
-        }
-        if (x === null) { x = ax; y = ay; }
-        sobe *= Math.pow(.97, dt);
-        ax += Math.sin(t / 1900) * 10; ay += Math.sin(t / 1300) * 9 - sobe;
-        vx += ((ax - x) * .0022 - vx * .06) * dt; vy += ((ay - y) * .0022 - vy * .06) * dt;
-        x += vx * dt; y += vy * dt;
-        balao.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + limita(vx * 2.2, -11, 11).toFixed(2) + 'deg)';
-        quadro = visivel ? requestAnimationFrame(anda) : 0;
-      };
-      hero.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') mouse = { x: e.clientX, y: e.clientY }; });
-      hero.addEventListener('pointerleave', () => { mouse = null; });
-      let apaga;
-      hero.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        sobe = 70; balao.classList.add('aceso');
-        clearTimeout(apaga); apaga = setTimeout(() => balao.classList.remove('aceso'), 900);
-      });
-      new IntersectionObserver((itens) => {
-        visivel = itens[0].isIntersecting && area.offsetWidth > 0;
-        if (visivel && !quadro) { antes = 0; quadro = requestAnimationFrame(anda); }
-      }).observe(hero);
-    })();
-
-    (() => {
       const abas = [...document.querySelectorAll('.projeto')];
       const escolhe = (aba) => abas.forEach((a) => {
         const on = a === aba, cena = document.getElementById(a.getAttribute('aria-controls'));
@@ -4641,7 +4532,7 @@
     }));
 
     (() => {
-      const sel = ['.hero-txt > *', '.voo-balao', '.sec-head', '.vilao', '.projetos li', '.palco', '.proximo-link', '.passo', '.balcao > .item', '.itens-mes .item', '.inclusos li', '.dialogo', '.final-txt', '.ficha'];
+      const sel = ['.hero-txt > *', '.menu', '.sec-head', '.vilao', '.projetos li', '.palco', '.proximo-link', '.passo', '.balcao > .item', '.itens-mes .item', '.inclusos li', '.dialogo', '.final-txt', '.ficha'];
       const alvos = [];
       sel.forEach((s) => document.querySelectorAll(s).forEach((el, i) => {
         if (el.classList.contains('reveal')) return;
