@@ -4,7 +4,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (() => {
+      const raiz = document.documentElement;
+      raiz.classList.add('js');
+      const ok = (l) => l === 'pt' || l === 'en' ? l : null;
+      let salvo = null;
+      try { salvo = localStorage.getItem('idioma'); } catch (e) {}
+      const nav = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      const lang = ok(new URLSearchParams(location.search).get('lang')) || ok(salvo) || nav;
+      raiz.lang = lang === 'en' ? 'en' : 'pt-BR';
+      if (lang === 'en') raiz.classList.add('traduzindo');
+    })();
+  </script>
   <title>Thiago Luza</title>
   <meta name="description"
     content="Sou o Thiago Luza e faço sites para empresas: rápidos, bonitos, que aparecem no Google e levam o cliente direto para o WhatsApp.">
@@ -225,7 +237,7 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      gap: clamp(14px, 3vw, 36px);
+      gap: clamp(12px, 1.8vw, 22px);
       min-height: 66px;
     }
 
@@ -247,10 +259,11 @@
     .hud-nav {
       display: flex;
       align-items: center;
-      gap: clamp(14px, 2vw, 28px);
+      gap: clamp(10px, 1.3vw, 18px);
     }
 
     .hud-nav a {
+      white-space: nowrap;
       position: relative;
       padding: 6px 0;
       color: #B9BBDD;
@@ -301,6 +314,36 @@
     .hud .btn svg {
       width: 18px;
       height: 18px;
+    }
+
+    .traduzindo body {
+      visibility: hidden;
+    }
+
+    .idioma {
+      display: flex;
+      flex: none;
+      border: 3px solid #4A4D80;
+    }
+
+    .idioma button {
+      min-width: 38px;
+      min-height: 36px;
+      padding: 4px 8px;
+      border: 0;
+      background: transparent;
+      color: #B9BBDD;
+      font: 400 1.25rem/1 var(--arcade);
+      cursor: pointer;
+    }
+
+    .idioma button:hover {
+      color: var(--branco);
+    }
+
+    .idioma button[aria-pressed="true"] {
+      background: var(--ouro);
+      color: var(--tinta);
     }
 
     .hud-xp {
@@ -2168,6 +2211,19 @@
         min-height: 62px;
       }
 
+      .idioma {
+        margin-left: auto;
+      }
+
+      .hud .btn {
+        margin-left: 0;
+      }
+
+      .idioma button {
+        min-width: 34px;
+        padding: 4px 6px;
+      }
+
       .hud-nome {
         font-size: 2.3rem;
       }
@@ -3306,6 +3362,28 @@
         padding-top: 34px;
       }
     }
+
+    @media (max-width: 620px), (min-width: 961px) and (max-width: 1240px) {
+      .hud .btn span {
+        display: none;
+      }
+    }
+
+    @media (min-width: 961px) and (max-width: 1240px) {
+      .hud-nome {
+        font-size: 2.3rem;
+      }
+
+      .hud-nav a {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hud-nome {
+        font-size: 1.9rem;
+      }
+    }
   </style>
 </head>
 
@@ -3322,6 +3400,10 @@
         <a href="#vila">Dúvidas</a>
         <a href="#contato">Contato</a>
       </nav>
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
       <a class="btn btn-start"
         data-wa="Oi Thiago, vi seu portfólio e quero saber mais sobre um site para minha empresa." href="#contato"
         target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -4313,12 +4395,184 @@
   <script>
     const WHATSAPP = '5511965746154';
     const waLink = (t) => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
-    document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); });
+
+    const EN = {
+      "Sou o Thiago Luza e faço sites para empresas: rápidos, bonitos, que aparecem no Google e levam o cliente direto para o WhatsApp.": "I'm Thiago Luza. I design and build fast, good-looking websites that help businesses get found on Google and hear from more customers.",
+      "Seções": "Sections",
+      "O problema": "Benefits",
+      "Portfólio": "My work",
+      "Como funciona": "How it works",
+      "Orçamento": "Quote",
+      "Dúvidas": "FAQ",
+      "Contato": "Contact",
+      "Oi Thiago, vi seu portfólio e quero saber mais sobre um site para minha empresa.": "Hi Thiago, I saw your portfolio and I'd like to know more about a website for my business.",
+      "Chamar no WhatsApp": "Message me on WhatsApp",
+      "Sites profissionais para empresas que": "Professional websites for businesses",
+      "querem crescer.": "ready to grow.",
+      "Desenvolvo sites personalizados que fortalecem a presença digital da sua empresa, apresentam seus serviços e facilitam o contato com seus clientes.": "I design and build custom websites that make your business look its best, show what you do and make it easy for customers to reach you.",
+      "Oi Thiago, quero solicitar um orçamento de site.": "Hi Thiago, I'd like a quote for a website.",
+      "Solicitar orçamento": "Get a free quote",
+      "Conhecer projetos": "See my work",
+      "Computador antigo conectando à internet": "Retro computer connecting to the internet",
+      "Conectando...": "Connecting...",
+      "Discando...": "Dialing...",
+      "Procurando sua empresa no Google...": "Looking up your business on Google...",
+      "Abrindo o WhatsApp...": "Opening WhatsApp...",
+      "Ligando você aos clientes...": "Connecting you to customers...",
+      "Conectado!": "Connected!",
+      "Conexão estabelecida. Seus clientes estão a um clique.": "You're online. Customers are one click away.",
+      "Ver meus trabalhos ▶": "See my work ▶",
+      "Memória .......... OK": "Memory ........... OK",
+      "Teclado .......... OK": "Keyboard ......... OK",
+      "Modem ............ OK": "Modem ............ OK",
+      "Iniciando conexão": "Starting connection",
+      "Reconectar": "Reconnect",
+      "Presença digital faz diferença.": "Your next customer is already online.",
+      "Um site profissional passa credibilidade e leva o cliente até você.": "A professional website earns their trust and brings them to you.",
+      "Seja encontrado no Google": "Get found on Google",
+      "Quem procura o seu serviço na região precisa achar você, não o concorrente.": "When someone nearby searches for what you do, they should find you, not your competitor.",
+      "Tudo num link só": "Everything in one link",
+      "Serviços, fotos e contato organizados numa página que você manda para qualquer cliente.": "Your services, photos and contact details on one page you can send to anyone.",
+      "Rápido em qualquer tela": "Fast on any screen",
+      "Abre em segundos no celular, até no 4G, e o cliente chega no seu WhatsApp com um toque.": "Loads in seconds, even on mobile data, and customers can message you with one tap.",
+      "Sites reais, no ar. Clique e veja funcionando.": "Real websites, live right now. Click through and try them.",
+      "Projetos": "Projects",
+      "Ar-condicionado": "Air conditioning",
+      "Comunicação visual": "Signs and graphics",
+      "Estamparia e silk-screen": "Custom printing",
+      "Sua empresa pode ser a próxima": "Your business could be next",
+      "Site de climatização com orçamento direto no WhatsApp.": "Website for an AC company, with quote requests sent straight to WhatsApp.",
+      "Três marcas num site só, com portfólio e orçamento.": "Three brands under one website, with a portfolio and quote requests.",
+      "Silk-screen e DTF com cotação em poucos cliques.": "Screen printing and DTF, with a quote just a few clicks away.",
+      "Ver o site no ar": "Visit website",
+      "Quero um assim": "I want one like this",
+      "Simples, do planejamento ao site no ar.": "From first idea to live website, made simple.",
+      "Tudo direto comigo, do primeiro contato à entrega.": "You work directly with me from the first message to launch.",
+      "Planejamento": "Planning",
+      "Entendo sua empresa e seus objetivos e defino a estrutura e o visual.": "I get to know your business and goals, then map out the structure and look.",
+      "Desenvolvimento": "Design and build",
+      "Crio o layout e as páginas. Você acompanha e aprova antes de publicar.": "I design and build your pages. You follow along and approve everything before launch.",
+      "Publicação e suporte": "Launch and support",
+      "Configuro domínio e hospedagem e sigo por perto para atualizações.": "I set up your domain and hosting, and stick around for updates.",
+      "Orçamento pelo WhatsApp": "Get your quote by message",
+      "Cada projeto tem um valor. Me mande uma mensagem contando o que você precisa e eu respondo com o preço e o prazo.": "Every project is different. Send me a message on WhatsApp with what you need, and I'll reply with a price and a timeline.",
+      "SEM COMPROMISSO": "NO OBLIGATION",
+      "Você me chama": "You message me",
+      "Clique no botão e conte sobre sua empresa e o que precisa.": "Tap the button and tell me about your business and what you need.",
+      "Eu tiro as dúvidas": "I ask a few questions",
+      "Faço algumas perguntas rápidas, tudo por mensagem.": "Just the essentials, all by message. No calls needed.",
+      "Você recebe o orçamento": "You get your quote",
+      "Valor, prazo e o que está incluso, ali mesmo na conversa.": "Price, timeline and what's included, right there in the chat.",
+      "Oi Thiago, vi seu portfólio e quero um orçamento. Preciso de:": "Hi Thiago, I saw your portfolio and I'd like a quote. I need:",
+      "Pedir orçamento": "Ask for a quote",
+      "O QUE ENTRA NO ORÇAMENTO": "WHAT'S IN YOUR QUOTE",
+      "PAGAMENTO ÚNICO": "ONE-TIME PAYMENT",
+      "Site completo": "Complete website",
+      "Design exclusivo, feito para celular": "Custom, mobile-first design",
+      "Textos escritos para vender": "Copy written to sell",
+      "Botão e formulário no WhatsApp": "WhatsApp button and contact form",
+      "Preparado para aparecer no Google": "Built to show up on Google",
+      "TODO MÊS": "MONTHLY",
+      "Manutenção": "Maintenance",
+      "Hospedagem e domínio": "Hosting and domain",
+      "Backup e segurança": "Backups and security",
+      "Suporte no WhatsApp": "Support on WhatsApp",
+      "2 alterações simples por mês": "2 small edits per month",
+      "Precisa de mais páginas, agendamento ou sistema de atendimento? Conte na mensagem que eu incluo no orçamento.": "Need extra pages, online booking or a customer support system? Mention it in your message and I'll add it to the quote.",
+      "Recursos incluídos em todos os projetos": "What's included in every project",
+      "Todos os projetos são desenvolvidos considerando desempenho, usabilidade, segurança e presença digital.": "Every website I build is fast, secure and easy to use.",
+      "Todo site já vem com": "Every website comes with",
+      "Design responsivo": "Responsive design",
+      "Layout adaptado para celulares, tablets e computadores.": "Looks right on phones, tablets and desktops.",
+      "Integração com WhatsApp": "WhatsApp integration",
+      "Canais de contato acessíveis para facilitar o atendimento.": "Customers can start a chat with you in one tap.",
+      "Otimização para mecanismos de busca": "Search engine optimization",
+      "Estrutura técnica e conteúdo preparados para indexação no Google.": "Structure and content set up so Google can find and index your site.",
+      "Domínio próprio": "Your own domain",
+      "Endereço exclusivo para sua empresa, como suaempresa.com.br.": "A web address that belongs to your brand, like yourbusiness.com.",
+      "Certificado SSL": "SSL certificate",
+      "Conexão protegida por HTTPS.": "A secure HTTPS connection for every visitor.",
+      "Desempenho otimizado": "Optimized performance",
+      "Código leve e carregamento eficiente em diferentes dispositivos.": "Lightweight code that loads quickly on any device.",
+      "Dúvidas frequentes": "Common questions",
+      "Preciso de site se já tenho Instagram?": "Do I need a website if I already have Instagram?",
+      "O Instagram fala com quem já te segue. O site aparece para quem ainda não te conhece e te procura no Google.": "Instagram mostly reaches people who already follow you. A website reaches the ones who don't know you yet and are searching on Google.",
+      "Quanto tempo leva?": "How long does it take?",
+      "Em geral até 10 dias depois que você me manda as informações. Você aprova tudo antes de ir ao ar.": "Usually up to 10 days once I have your content. You approve everything before it goes live.",
+      "Em nome de quem fica o domínio?": "Who owns the domain?",
+      "O domínio fica registrado no meu nome e eu cuido da renovação enquanto a manutenção estiver ativa. Se um dia quiser sair, transfiro o domínio para a sua empresa.": "I register it in my name and handle renewals while your maintenance plan is active. If you ever decide to leave, I'll transfer it to your business.",
+      "Por que tem mensalidade?": "Why is there a monthly fee?",
+      "A mensalidade cobre hospedagem, domínio, backup e até 2 alterações simples por mês. É o que mantém seu site no ar e seguro. O valor vai junto no orçamento.": "It covers hosting, your domain, backups and up to 2 small edits a month. That's what keeps your website online and secure. The amount is included in your quote.",
+      "Atende empresas de qualquer cidade?": "Do you work with clients outside Brazil?",
+      "Atendo. Todo o atendimento é online, pelo WhatsApp, do orçamento à entrega.": "Yes. Everything happens online over WhatsApp, from quote to launch.",
+      "Vamos desenvolver o site da sua empresa?": "Let's build your website.",
+      "Apresente sua ideia e conheça as possibilidades para o seu negócio. Entre em contato para conversar sobre o projeto e solicitar um orçamento sem compromisso.": "Tell me what you have in mind and I'll show you what's possible for your business. The quote is free, with no obligation.",
+      "Oi Thiago, quero um diagnóstico grátis do meu negócio.": "Hi Thiago, I'd like to talk about a website for my business.",
+      "ME CONTA SOBRE SUA EMPRESA": "TELL ME ABOUT YOUR BUSINESS",
+      "Seu nome": "Your name",
+      "Empresa e ramo": "Business name and industry",
+      "Ex.: Vidraçaria Silva": "e.g. Miller's Auto Repair",
+      "O que você precisa?": "What do you need?",
+      "Ex.: não tenho site / meu site é antigo / quero aparecer no Google": "e.g. I don't have a website / mine is outdated / I want to show up on Google",
+      "Enviar pelo WhatsApp": "Send on WhatsApp",
+      "Sites profissionais para empresas que querem crescer. Desenvolvimento personalizado, do planejamento à publicação.": "Professional websites for businesses ready to grow. Custom-built, from planning to launch.",
+      "Rodapé": "Footer",
+      "NAVEGAÇÃO": "EXPLORE",
+      "CONTATO": "CONTACT",
+      "Oi Thiago, vi seu portfólio e quero conversar sobre um site.": "Hi Thiago, I saw your portfolio and I'd like to talk about a website.",
+      "(11) 96574-6154": "+55 11 96574-6154",
+      "Atendo todo o Brasil": "Based in Brazil, working worldwide",
+      "SITES PARA EMPRESAS": "WEBSITES FOR BUSINESSES",
+      "VOLTAR AO TOPO": "BACK TO TOP",
+      "Conversar no WhatsApp": "Chat on WhatsApp",
+      "Abrir o site da Air Tech Clima": "Open the Air Tech Clima website",
+      "Página inicial do site da Air Tech Clima": "Air Tech Clima website homepage",
+      "Oi Thiago, vi o site da Air Tech Clima no seu portfólio e quero um assim para minha empresa.": "Hi Thiago, I saw the Air Tech Clima website in your portfolio and I'd like something similar for my business.",
+      "Abrir o site da Viniko Soluções Visuais": "Open the Viniko Soluções Visuais website",
+      "Página inicial do site da Viniko Soluções Visuais": "Viniko Soluções Visuais website homepage",
+      "Oi Thiago, vi o site da Viniko Soluções Visuais no seu portfólio e quero um assim para minha empresa.": "Hi Thiago, I saw the Viniko Soluções Visuais website in your portfolio and I'd like something similar for my business.",
+      "Abrir o site da Estamparia SP": "Open the Estamparia SP website",
+      "Página inicial do site da Estamparia SP": "Estamparia SP website homepage",
+      "Oi Thiago, vi o site da Estamparia SP no seu portfólio e quero um assim para minha empresa.": "Hi Thiago, I saw the Estamparia SP website in your portfolio and I'd like something similar for my business."
+    };
+    const PT = Object.fromEntries(Object.entries(EN).map(([pt, en]) => [en, pt]));
+    const ingles = () => document.documentElement.lang === 'en';
+    const tr = (pt) => ingles() && EN[pt] || pt;
+    const aplicaIdioma = () => {
+      const mapa = ingles() ? EN : PT;
+      const troca = (txt) => {
+        const novo = mapa[txt.trim().replace(/\s+/g, ' ')];
+        return novo ? txt.match(/^\s*/)[0] + novo + txt.match(/\s*$/)[0] : txt;
+      };
+      const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (textos.nextNode()) {
+        const no = textos.currentNode;
+        if (no.parentElement.closest('script, style')) continue;
+        const novo = troca(no.data);
+        if (novo !== no.data) no.data = novo;
+      }
+      ['aria-label', 'placeholder', 'alt', 'data-wa'].forEach((at) => document.querySelectorAll('[' + at + ']').forEach((el) => el.setAttribute(at, troca(el.getAttribute(at)))));
+      const desc = document.querySelector('meta[name="description"]');
+      desc.content = troca(desc.content);
+      document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); });
+      document.querySelectorAll('.idioma button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === ingles()));
+      document.documentElement.classList.remove('traduzindo');
+    };
+    aplicaIdioma();
+    document.querySelectorAll('.idioma button').forEach((b) => b.addEventListener('click', () => {
+      document.documentElement.lang = b.dataset.lang === 'en' ? 'en' : 'pt-BR';
+      try { localStorage.setItem('idioma', b.dataset.lang); } catch (e) {}
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) { url.searchParams.delete('lang'); history.replaceState(null, '', url); }
+      aplicaIdioma();
+    }));
 
     document.getElementById('form').addEventListener('submit', (e) => {
       e.preventDefault();
       const f = e.target;
-      const texto = 'Oi Thiago! Sou ' + f.nome.value.trim() + ', da ' + f.empresa.value.trim() + '.' + (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '');
+      const texto = ingles()
+        ? "Hi Thiago! I'm " + f.nome.value.trim() + ', from ' + f.empresa.value.trim() + '.' + (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '')
+        : 'Oi Thiago! Sou ' + f.nome.value.trim() + ', da ' + f.empresa.value.trim() + '.' + (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '');
       window.open(waLink(texto), '_blank', 'noopener');
     });
 
@@ -4354,18 +4608,18 @@
       const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
       const fim = () => {
         boot.style.display = 'none'; janela.classList.remove('conectando'); janela.classList.add('conectado');
-        titulo.textContent = 'Conectado!'; status.textContent = 'Conexão estabelecida. Seus clientes estão a um clique.'; barra.style.width = '100%';
+        titulo.textContent = tr('Conectado!'); status.textContent = tr('Conexão estabelecida. Seus clientes estão a um clique.'); barra.style.width = '100%';
         tela.classList.add('fim');
       };
       const roda = async () => {
-        tela.classList.remove('fim'); janela.classList.remove('conectado'); titulo.textContent = 'Conectando...';
-        barra.style.width = '0'; status.textContent = 'Discando...';
+        tela.classList.remove('fim'); janela.classList.remove('conectado'); titulo.textContent = tr('Conectando...');
+        barra.style.width = '0'; status.textContent = tr('Discando...');
         if (calmo) return fim();
         boot.style.display = 'block'; linhas.forEach((l) => l.classList.remove('on'));
         for (const l of linhas) { await espera(380); l.classList.add('on'); }
         await espera(700); boot.style.display = 'none';
         janela.classList.add('conectando');
-        for (const [txt, pct] of passos) { status.textContent = txt; barra.style.width = pct + '%'; await espera(1300); }
+        for (const [txt, pct] of passos) { status.textContent = tr(txt); barra.style.width = pct + '%'; await espera(1300); }
         fim();
       };
       document.getElementById('replay').addEventListener('click', roda);
