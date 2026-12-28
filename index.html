@@ -316,6 +316,50 @@
       height: 18px;
     }
 
+    html[lang="en"] .so-pt,
+    html:not([lang="en"]) .so-en {
+      display: none;
+    }
+
+    html[lang="en"] [data-wa] > svg:not(.so-en) {
+      display: none;
+    }
+
+    .contatos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-discord {
+      background: #5865F2;
+      color: #FFFFFF;
+      text-transform: none;
+    }
+
+    .contatos .lc {
+      width: 20px;
+      height: 20px;
+    }
+
+    .contatos-nota {
+      flex-basis: 100%;
+      font-size: .95rem;
+      overflow-wrap: anywhere;
+    }
+
+    .rodape-col button[data-discord] {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
     .traduzindo body {
       visibility: hidden;
     }
@@ -3409,7 +3453,7 @@
         target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor"
             d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg><span>WhatsApp</span></a>
+        </svg><svg class="lc so-en" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>WhatsApp</span></a>
     </div>
     <div class="hud-xp" aria-hidden="true"><i id="xp"></i></div>
   </header>
@@ -4196,11 +4240,16 @@
         <div class="final-txt">
           <h2>Vamos desenvolver o site da sua empresa?</h2>
           <p>Apresente sua ideia e conheça as possibilidades para o seu negócio. Entre em contato para conversar sobre o projeto e solicitar um orçamento sem compromisso.</p>
-          <a class="btn btn-start" data-wa="Oi Thiago, quero um diagnóstico grátis do meu negócio." href="#contato"
+          <a class="btn btn-start so-pt" data-wa="Oi Thiago, quero um diagnóstico grátis do meu negócio." href="#contato"
             target="_blank" rel="noopener" style="width: fit-content"><svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor"
                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
             </svg>Chamar no WhatsApp</a>
+          <div class="contatos so-en">
+            <button class="btn btn-discord" type="button" data-discord><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>Discord: luzaa07</span></button>
+            <a class="btn" href="mailto:thiagoluza07@gmail.com?subject=Website%20project"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Email me</a>
+            <p class="contatos-nota" role="status">Click the Discord button to copy my username, or write to <b>thiagoluza07@gmail.com</b></p>
+          </div>
           <div class="foguete" aria-hidden="true"><svg class="foguete-corpo" viewBox="0 0 18 29"
               shape-rendering="crispEdges" aria-hidden="true">
               <g class="fogo f1">
@@ -4372,8 +4421,10 @@
       <div class="rodape-col">
         <p class="rodape-tit">CONTATO</p>
         <ul>
-          <li><a data-wa="Oi Thiago, vi seu portfólio e quero conversar sobre um site." href="#contato" target="_blank" rel="noopener"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>WhatsApp</a></li>
-          <li><a href="tel:+5511965746154"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>(11) 96574-6154</a></li>
+          <li class="so-pt"><a data-wa="Oi Thiago, vi seu portfólio e quero conversar sobre um site." href="#contato" target="_blank" rel="noopener"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>WhatsApp</a></li>
+          <li class="so-en"><button type="button" data-discord><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>Discord: luzaa07</span></button></li>
+          <li class="so-en"><a href="mailto:thiagoluza07@gmail.com?subject=Website%20project"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>thiagoluza07@gmail.com</a></li>
+          <li class="so-pt"><a href="tel:+5511965746154"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>(11) 96574-6154</a></li>
           <li><a href="https://github.com/thiagoluza" target="_blank" rel="noopener"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>github.com/thiagoluza</a></li>
           <li><span><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Atendo todo o Brasil</span></li>
         </ul>
@@ -4385,7 +4436,7 @@
     </div>
   </footer>
 
-  <a class="float" data-wa="Oi Thiago, vi seu portfólio e quero saber mais sobre um site para minha empresa."
+  <a class="float so-pt" data-wa="Oi Thiago, vi seu portfólio e quero saber mais sobre um site para minha empresa."
     href="#contato" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24"
       aria-hidden="true">
       <path fill="currentColor"
@@ -4406,7 +4457,7 @@
       "Dúvidas": "FAQ",
       "Contato": "Contact",
       "Oi Thiago, vi seu portfólio e quero saber mais sobre um site para minha empresa.": "Hi Thiago, I saw your portfolio and I'd like to know more about a website for my business.",
-      "Chamar no WhatsApp": "Message me on WhatsApp",
+      "Chamar no WhatsApp": "Get in touch",
       "Sites profissionais para empresas que": "Professional websites for businesses",
       "querem crescer.": "ready to grow.",
       "Desenvolvo sites personalizados que fortalecem a presença digital da sua empresa, apresentam seus serviços e facilitam o contato com seus clientes.": "I design and build custom websites that make your business look its best, show what you do and make it easy for customers to reach you.",
@@ -4417,7 +4468,7 @@
       "Conectando...": "Connecting...",
       "Discando...": "Dialing...",
       "Procurando sua empresa no Google...": "Looking up your business on Google...",
-      "Abrindo o WhatsApp...": "Opening WhatsApp...",
+      "Abrindo o WhatsApp...": "Opening the chat...",
       "Ligando você aos clientes...": "Connecting you to customers...",
       "Conectado!": "Connected!",
       "Conexão estabelecida. Seus clientes estão a um clique.": "You're online. Customers are one click away.",
@@ -4455,10 +4506,10 @@
       "Publicação e suporte": "Launch and support",
       "Configuro domínio e hospedagem e sigo por perto para atualizações.": "I set up your domain and hosting, and stick around for updates.",
       "Orçamento pelo WhatsApp": "Get your quote by message",
-      "Cada projeto tem um valor. Me mande uma mensagem contando o que você precisa e eu respondo com o preço e o prazo.": "Every project is different. Send me a message on WhatsApp with what you need, and I'll reply with a price and a timeline.",
+      "Cada projeto tem um valor. Me mande uma mensagem contando o que você precisa e eu respondo com o preço e o prazo.": "Every project is different. Message me on Discord or by email with what you need, and I'll reply with a price and a timeline.",
       "SEM COMPROMISSO": "NO OBLIGATION",
       "Você me chama": "You message me",
-      "Clique no botão e conte sobre sua empresa e o que precisa.": "Tap the button and tell me about your business and what you need.",
+      "Clique no botão e conte sobre sua empresa e o que precisa.": "On Discord or by email. Tell me about your business and what you need.",
       "Eu tiro as dúvidas": "I ask a few questions",
       "Faço algumas perguntas rápidas, tudo por mensagem.": "Just the essentials, all by message. No calls needed.",
       "Você recebe o orçamento": "You get your quote",
@@ -4470,13 +4521,13 @@
       "Site completo": "Complete website",
       "Design exclusivo, feito para celular": "Custom, mobile-first design",
       "Textos escritos para vender": "Copy written to sell",
-      "Botão e formulário no WhatsApp": "WhatsApp button and contact form",
+      "Botão e formulário no WhatsApp": "Contact form and chat button",
       "Preparado para aparecer no Google": "Built to show up on Google",
       "TODO MÊS": "MONTHLY",
       "Manutenção": "Maintenance",
       "Hospedagem e domínio": "Hosting and domain",
       "Backup e segurança": "Backups and security",
-      "Suporte no WhatsApp": "Support on WhatsApp",
+      "Suporte no WhatsApp": "Support by message",
       "2 alterações simples por mês": "2 small edits per month",
       "Precisa de mais páginas, agendamento ou sistema de atendimento? Conte na mensagem que eu incluo no orçamento.": "Need extra pages, online booking or a customer support system? Mention it in your message and I'll add it to the quote.",
       "Recursos incluídos em todos os projetos": "What's included in every project",
@@ -4484,8 +4535,8 @@
       "Todo site já vem com": "Every website comes with",
       "Design responsivo": "Responsive design",
       "Layout adaptado para celulares, tablets e computadores.": "Looks right on phones, tablets and desktops.",
-      "Integração com WhatsApp": "WhatsApp integration",
-      "Canais de contato acessíveis para facilitar o atendimento.": "Customers can start a chat with you in one tap.",
+      "Integração com WhatsApp": "Easy to contact",
+      "Canais de contato acessíveis para facilitar o atendimento.": "Customers can call, email or message you in one tap.",
       "Otimização para mecanismos de busca": "Search engine optimization",
       "Estrutura técnica e conteúdo preparados para indexação no Google.": "Structure and content set up so Google can find and index your site.",
       "Domínio próprio": "Your own domain",
@@ -4504,7 +4555,7 @@
       "Por que tem mensalidade?": "Why is there a monthly fee?",
       "A mensalidade cobre hospedagem, domínio, backup e até 2 alterações simples por mês. É o que mantém seu site no ar e seguro. O valor vai junto no orçamento.": "It covers hosting, your domain, backups and up to 2 small edits a month. That's what keeps your website online and secure. The amount is included in your quote.",
       "Atende empresas de qualquer cidade?": "Do you work with clients outside Brazil?",
-      "Atendo. Todo o atendimento é online, pelo WhatsApp, do orçamento à entrega.": "Yes. Everything happens online over WhatsApp, from quote to launch.",
+      "Atendo. Todo o atendimento é online, pelo WhatsApp, do orçamento à entrega.": "Yes. Everything happens online, on Discord or by email, from quote to launch.",
       "Vamos desenvolver o site da sua empresa?": "Let's build your website.",
       "Apresente sua ideia e conheça as possibilidades para o seu negócio. Entre em contato para conversar sobre o projeto e solicitar um orçamento sem compromisso.": "Tell me what you have in mind and I'll show you what's possible for your business. The quote is free, with no obligation.",
       "Oi Thiago, quero um diagnóstico grátis do meu negócio.": "Hi Thiago, I'd like to talk about a website for my business.",
@@ -4514,7 +4565,7 @@
       "Ex.: Vidraçaria Silva": "e.g. Miller's Auto Repair",
       "O que você precisa?": "What do you need?",
       "Ex.: não tenho site / meu site é antigo / quero aparecer no Google": "e.g. I don't have a website / mine is outdated / I want to show up on Google",
-      "Enviar pelo WhatsApp": "Send on WhatsApp",
+      "Enviar pelo WhatsApp": "Send by email",
       "Sites profissionais para empresas que querem crescer. Desenvolvimento personalizado, do planejamento à publicação.": "Professional websites for businesses ready to grow. Custom-built, from planning to launch.",
       "Rodapé": "Footer",
       "NAVEGAÇÃO": "EXPLORE",
@@ -4525,6 +4576,7 @@
       "SITES PARA EMPRESAS": "WEBSITES FOR BUSINESSES",
       "VOLTAR AO TOPO": "BACK TO TOP",
       "Conversar no WhatsApp": "Chat on WhatsApp",
+      "WhatsApp": "Contact me",
       "Abrir o site da Air Tech Clima": "Open the Air Tech Clima website",
       "Página inicial do site da Air Tech Clima": "Air Tech Clima website homepage",
       "Oi Thiago, vi o site da Air Tech Clima no seu portfólio e quero um assim para minha empresa.": "Hi Thiago, I saw the Air Tech Clima website in your portfolio and I'd like something similar for my business.",
@@ -4554,11 +4606,21 @@
       ['aria-label', 'placeholder', 'alt', 'data-wa'].forEach((at) => document.querySelectorAll('[' + at + ']').forEach((el) => el.setAttribute(at, troca(el.getAttribute(at)))));
       const desc = document.querySelector('meta[name="description"]');
       desc.content = troca(desc.content);
-      document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa); });
+      document.querySelectorAll('[data-wa]').forEach((a) => {
+        a.href = ingles() ? '#contato' : waLink(a.dataset.wa);
+        a.target = ingles() ? '' : '_blank';
+      });
       document.querySelectorAll('.idioma button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === ingles()));
       document.documentElement.classList.remove('traduzindo');
     };
     aplicaIdioma();
+    document.querySelectorAll('[data-discord]').forEach((b) => b.addEventListener('click', async () => {
+      const alvo = b.querySelector('span');
+      let copiou = true;
+      try { await navigator.clipboard.writeText('luzaa07'); } catch (e) { copiou = false; }
+      alvo.textContent = copiou ? 'Username copied!' : 'Add me: luzaa07';
+      setTimeout(() => { alvo.textContent = 'Discord: luzaa07'; }, 2200);
+    }));
     document.querySelectorAll('.idioma button').forEach((b) => b.addEventListener('click', () => {
       document.documentElement.lang = b.dataset.lang === 'en' ? 'en' : 'pt-BR';
       try { localStorage.setItem('idioma', b.dataset.lang); } catch (e) {}
@@ -4573,7 +4635,8 @@
       const texto = ingles()
         ? "Hi Thiago! I'm " + f.nome.value.trim() + ', from ' + f.empresa.value.trim() + '.' + (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '')
         : 'Oi Thiago! Sou ' + f.nome.value.trim() + ', da ' + f.empresa.value.trim() + '.' + (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '');
-      window.open(waLink(texto), '_blank', 'noopener');
+      if (ingles()) location.href = 'mailto:thiagoluza07@gmail.com?subject=' + encodeURIComponent('Website project: ' + f.empresa.value.trim()) + '&body=' + encodeURIComponent(texto);
+      else window.open(waLink(texto), '_blank', 'noopener');
     });
 
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
