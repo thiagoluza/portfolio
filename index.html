@@ -3144,9 +3144,21 @@
       }
     }
 
+    @media (min-width: 1241px) {
+      .hud-in {
+        max-width: 1400px;
+        justify-content: space-between;
+        gap: clamp(18px, calc(20vw - 232px), 44px);
+      }
+
+      .hud-nav {
+        gap: clamp(14px, calc(14.5vw - 168px), 34px);
+      }
+    }
+
     @media (min-width: 961px) and (max-width: 1240px) {
       .hud-nome {
-        font-size: 2.3rem;
+        font-size: 2.1rem;
       }
 
       .hud-nav a {
