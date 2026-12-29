@@ -3528,6 +3528,80 @@
     .projeto-logo img {
       image-rendering: auto;
     }
+
+    html:has(.zoom[open]) {
+      overflow: hidden;
+    }
+
+    .zoom {
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-out;
+    }
+
+    .zoom[open] {
+      display: grid;
+      place-items: center;
+    }
+
+    .zoom::backdrop {
+      background: rgba(15, 17, 40, .88);
+    }
+
+    .zoom-rolo {
+      max-width: 100%;
+      overflow-x: auto;
+      animation: zoom-abre .25s ease-out;
+    }
+
+    .zoom img {
+      display: block;
+      width: min(94vw, 1920px, calc((100vh - 48px) * 1920 / 928));
+      height: auto;
+      border: 4px solid #FFFFFF;
+      background: #FFFFFF;
+    }
+
+    .zoom-x {
+      position: fixed;
+      z-index: 1;
+      top: 14px;
+      right: 14px;
+      width: 46px;
+      height: 46px;
+      border: 3px solid var(--tinta);
+      background: var(--ouro);
+      color: var(--tinta);
+      font: 700 1.7rem/1 Poppins, sans-serif;
+      cursor: pointer;
+    }
+
+    @keyframes zoom-abre {
+      from {
+        opacity: 0;
+        transform: scale(.7);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .zoom img {
+        width: 900px;
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zoom-rolo {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -3719,7 +3793,7 @@
         </div>
         <div class="sistemas-lista">
             <article class="sistema">
-              <a class="sistema-img" href="img/chatflow-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Chat Flow">
+              <a class="sistema-img" href="img/chatflow-tela.jpg" aria-label="Ampliar a tela do Chat Flow">
                 <img src="img/chatflow-tela-1120.jpg" srcset="img/chatflow-tela-640.jpg 640w, img/chatflow-tela-1120.jpg 1120w, img/chatflow-tela.jpg 1920w" sizes="(max-width: 860px) calc(100vw - 66px), 550px" alt="Tela de conversas do Chat Flow" width="1920" height="928" loading="lazy">
               </a>
               <div class="sistema-topo">
@@ -3737,7 +3811,7 @@
               <a class="btn btn-assim" data-wa="Oi Thiago, vi o Chat Flow no seu portfólio e quero um sistema assim para minha empresa." href="#contato" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"> <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /> </svg>Quero um sistema assim</a>
             </article>
             <article class="sistema">
-              <a class="sistema-img" href="img/vinikoos-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Viniko OS">
+              <a class="sistema-img" href="img/vinikoos-tela.jpg" aria-label="Ampliar a tela do Viniko OS">
                 <img src="img/vinikoos-tela-1120.jpg" srcset="img/vinikoos-tela-640.jpg 640w, img/vinikoos-tela-1120.jpg 1120w, img/vinikoos-tela.jpg 1920w" sizes="(max-width: 860px) calc(100vw - 66px), 550px" alt="Tela de pedidos do Viniko OS" width="1920" height="928" loading="lazy">
               </a>
               <div class="sistema-topo">
@@ -4526,6 +4600,10 @@
         d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg></a>
 
+  <dialog class="zoom" id="zoom">
+    <button class="zoom-x" type="button" aria-label="Fechar imagem">×</button>
+    <div class="zoom-rolo"><img alt=""></div>
+  </dialog>
   <script>
     const WHATSAPP = '5511965746154';
     const waLink = (t) => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t);
@@ -4566,6 +4644,7 @@
       "Três marcas num site só, com portfólio e orçamento.": "Three brands under one website, with a portfolio and quote requests.",
       "Silk-screen e DTF com cotação em poucos cliques.": "Screen printing and DTF, with a quote just a few clicks away.",
       "Ver o site no ar": "Visit website",
+      "Fechar imagem": "Close image",
       "Também faço sistemas": "I build systems too",
       "Feitos para a rotina da empresa. São de uso interno, então aqui você vê a tela, com dados de exemplo.": "Made to fit how a company works day to day. They're internal tools, so what you see here is the real screen with sample data.",
       "Ampliar a tela do Chat Flow": "Enlarge the Chat Flow screen",
@@ -4797,6 +4876,24 @@
       }), { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
       alvos.forEach((el) => io.observe(el));
     })();
+  </script>
+<script>
+    {
+      const zoom = document.getElementById('zoom');
+      const foto = zoom.querySelector('img');
+      const rolo = zoom.querySelector('.zoom-rolo');
+      document.querySelectorAll('.sistema-img').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          foto.src = link.href;
+          foto.alt = link.querySelector('img').alt;
+          zoom.showModal();
+          rolo.scrollTo(0, 0);
+        });
+      });
+      zoom.addEventListener('click', () => zoom.close());
+    }
   </script>
 </body>
 
