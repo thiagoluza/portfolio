@@ -3404,6 +3404,124 @@
         font-size: 1.4rem;
       }
     }
+
+    .sistemas {
+      margin-top: clamp(48px, 6vw, 84px);
+    }
+
+    .sistemas-head {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      margin-bottom: clamp(26px, 3vw, 40px);
+      text-align: center;
+    }
+
+    .sistemas-head h3 {
+      color: var(--ouro);
+      font: 400 clamp(2.5rem, 5.4vw, 4rem)/1 var(--arcade);
+      text-shadow: 3px 3px 0 var(--tinta);
+    }
+
+    .sistemas-head p {
+      max-width: 58ch;
+      color: var(--tinta);
+      text-wrap: balance;
+    }
+
+    .sistemas-lista {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 40px);
+    }
+
+    .sistema {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: clamp(14px, 1.6vw, 22px);
+      border: 3px solid var(--tinta);
+      background: #FFFFFF;
+      box-shadow: 8px 8px 0 rgba(27, 29, 58, .28);
+      color: var(--tinta);
+    }
+
+    .sistema-img {
+      display: block;
+      overflow: hidden;
+      border: 3px solid var(--tinta);
+      cursor: zoom-in;
+    }
+
+    .sistema-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform .4s ease;
+    }
+
+    .sistema-img:hover img {
+      transform: scale(1.03);
+    }
+
+    .sistema-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-top: 4px;
+    }
+
+    .sistema h4 {
+      margin: 0;
+      font: 400 2.2rem/1 var(--arcade);
+    }
+
+    .sistema-uso {
+      padding: 5px 10px;
+      background: #1F8F4E;
+      color: #FFFFFF;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .sistema small {
+      margin-top: -6px;
+      color: #4A4E7C;
+      font-size: .95rem;
+    }
+
+    .sistema p {
+      line-height: 1.6;
+    }
+
+    .sistema-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sistema-tags li {
+      padding: 4px 10px;
+      border: 2px solid #C9CEE6;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+
+    .sistema .btn {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    @media (max-width: 860px) {
+      .sistemas-lista {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   </style>
 </head>
 
@@ -3453,7 +3571,7 @@
       <div class="wrap hero-in">
         <div class="hero-txt">
           <h1>Sites que levam sua empresa para a <span class="destaque">próxima fase.</span></h1>
-          <p class="jogo-sub">Crio sites sob medida, e você fala direto comigo do começo ao fim.</p>
+          <p class="jogo-sub">Crio sites e sistemas sob medida, e você fala direto comigo do começo ao fim.</p>
         </div>
         <nav class="menu" id="menu" aria-label="Menu inicial">
           <a class="on" href="#viloes"><i class="menu-ico"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#E8EAFF"/><rect x="2" y="1" width="1" height="1" fill="#E8EAFF"/><rect x="3" y="1" width="4" height="1" fill="#E8483F"/><rect x="2" y="2" width="1" height="1" fill="#E8EAFF"/><rect x="3" y="2" width="2" height="1" fill="#FF8A7E"/><rect x="5" y="2" width="4" height="1" fill="#E8483F"/><rect x="2" y="3" width="1" height="1" fill="#E8EAFF"/><rect x="3" y="3" width="2" height="1" fill="#FF8A7E"/><rect x="5" y="3" width="4" height="1" fill="#E8483F"/><rect x="2" y="4" width="1" height="1" fill="#E8EAFF"/><rect x="3" y="4" width="4" height="1" fill="#E8483F"/><rect x="2" y="5" width="1" height="1" fill="#E8EAFF"/><rect x="2" y="6" width="1" height="1" fill="#E8EAFF"/><rect x="2" y="7" width="1" height="1" fill="#E8EAFF"/><rect x="2" y="8" width="1" height="1" fill="#E8EAFF"/><rect x="1" y="9" width="3" height="1" fill="#E8EAFF"/></svg></i>Iniciar</a>
@@ -3586,6 +3704,50 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+      <div class="wrap sistemas">
+        <div class="sistemas-head">
+          <h3>Também faço sistemas</h3>
+          <p>Feitos para a rotina da empresa. São de uso interno, então aqui você vê a tela, com dados de exemplo.</p>
+        </div>
+        <div class="sistemas-lista">
+            <article class="sistema">
+              <a class="sistema-img" href="img/chatflow-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Chat Flow">
+                <img src="img/chatflow-tela.jpg" alt="Tela de conversas do Chat Flow" width="1920" height="928" loading="lazy">
+              </a>
+              <div class="sistema-topo">
+                <h4>Chat Flow</h4>
+                <span class="sistema-uso">Em uso hoje</span>
+              </div>
+              <small>Atendimento com inteligência artificial</small>
+              <p>Reúne as conversas do WhatsApp e do Mercado Livre. A IA responde o cliente, envia a arte para aprovação e passa o pedido para a produção.</p>
+              <ul class="sistema-tags">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>Python</li>
+                <li>PostgreSQL</li>
+              </ul>
+              <a class="btn btn-assim" data-wa="Oi Thiago, vi o Chat Flow no seu portfólio e quero um sistema assim para minha empresa." href="#contato" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"> <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /> </svg>Quero um sistema assim</a>
+            </article>
+            <article class="sistema">
+              <a class="sistema-img" href="img/vinikoos-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Viniko OS">
+                <img src="img/vinikoos-tela.jpg" alt="Tela de pedidos do Viniko OS" width="1920" height="928" loading="lazy">
+              </a>
+              <div class="sistema-topo">
+                <h4>Viniko OS</h4>
+                <span class="sistema-uso">Em uso hoje</span>
+              </div>
+              <small>Pedidos e produção de uma gráfica</small>
+              <p>Junta os pedidos do Mercado Livre, da Shopee e do Tiny numa tela só, avisa o que está perto do prazo e acompanha cada um até o envio.</p>
+              <ul class="sistema-tags">
+                <li>Mercado Livre</li>
+                <li>Shopee</li>
+                <li>Tiny ERP</li>
+                <li>Tempo real</li>
+              </ul>
+              <a class="btn btn-assim" data-wa="Oi Thiago, vi o Viniko OS no seu portfólio e quero um sistema assim para minha empresa." href="#contato" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"> <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /> </svg>Quero um sistema assim</a>
+            </article>
         </div>
       </div>
     </section>
@@ -4378,7 +4540,7 @@
       "Menu inicial": "Start menu",
       "Iniciar": "Start",
       "Ver projetos": "See my work",
-      "Crio sites sob medida, e você fala direto comigo do começo ao fim.": "I build custom websites, and you work directly with me from start to finish.",
+      "Crio sites e sistemas sob medida, e você fala direto comigo do começo ao fim.": "I build custom websites and systems, and you work directly with me from start to finish.",
       "Oi Thiago, quero solicitar um orçamento de site.": "Hi Thiago, I'd like a quote for a website.",
       "Presença digital faz diferença.": "Your customers are online.",
       "Um site profissional passa credibilidade e leva o cliente até você.": "A professional website builds trust and brings customers straight to you.",
@@ -4398,6 +4560,21 @@
       "Três marcas num site só, com portfólio e orçamento.": "Three brands under one website, with a portfolio and quote requests.",
       "Silk-screen e DTF com cotação em poucos cliques.": "Screen printing and DTF, with a quote just a few clicks away.",
       "Ver o site no ar": "Visit website",
+      "Também faço sistemas": "I build systems too",
+      "Feitos para a rotina da empresa. São de uso interno, então aqui você vê a tela, com dados de exemplo.": "Made to fit how a company works day to day. They're internal tools, so what you see here is the real screen with sample data.",
+      "Ampliar a tela do Chat Flow": "Enlarge the Chat Flow screen",
+      "Ampliar a tela do Viniko OS": "Enlarge the Viniko OS screen",
+      "Tela de conversas do Chat Flow": "Chat Flow conversations screen",
+      "Tela de pedidos do Viniko OS": "Viniko OS orders screen",
+      "Em uso hoje": "In use today",
+      "Atendimento com inteligência artificial": "AI-powered customer support",
+      "Pedidos e produção de uma gráfica": "Orders and production for a print shop",
+      "Reúne as conversas do WhatsApp e do Mercado Livre. A IA responde o cliente, envia a arte para aprovação e passa o pedido para a produção.": "Brings WhatsApp and Mercado Livre chats together. The AI answers customers, sends artwork for approval and passes the order on to production.",
+      "Junta os pedidos do Mercado Livre, da Shopee e do Tiny numa tela só, avisa o que está perto do prazo e acompanha cada um até o envio.": "Puts orders from Mercado Livre, Shopee and Tiny on one screen, flags what's close to its deadline and tracks each one until it ships.",
+      "Tempo real": "Real time",
+      "Quero um sistema assim": "I want a system like this",
+      "Oi Thiago, vi o Chat Flow no seu portfólio e quero um sistema assim para minha empresa.": "Hi Thiago, I saw Chat Flow in your portfolio and I'd like a system like that for my business.",
+      "Oi Thiago, vi o Viniko OS no seu portfólio e quero um sistema assim para minha empresa.": "Hi Thiago, I saw Viniko OS in your portfolio and I'd like a system like that for my business.",
       "Quero um assim": "I want one like this",
       "Simples, do planejamento ao site no ar.": "From the first idea to a live website, made simple.",
       "Tudo direto comigo, do primeiro contato à entrega.": "You work directly with me from the first message to launch.",
