@@ -3522,6 +3522,12 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+
+    .sistema-img img,
+    .cena-img img,
+    .projeto-logo img {
+      image-rendering: auto;
+    }
   </style>
 </head>
 
@@ -3714,7 +3720,7 @@
         <div class="sistemas-lista">
             <article class="sistema">
               <a class="sistema-img" href="img/chatflow-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Chat Flow">
-                <img src="img/chatflow-tela.jpg" alt="Tela de conversas do Chat Flow" width="1920" height="928" loading="lazy">
+                <img src="img/chatflow-tela-1120.jpg" srcset="img/chatflow-tela-640.jpg 640w, img/chatflow-tela-1120.jpg 1120w, img/chatflow-tela.jpg 1920w" sizes="(max-width: 860px) calc(100vw - 66px), 550px" alt="Tela de conversas do Chat Flow" width="1920" height="928" loading="lazy">
               </a>
               <div class="sistema-topo">
                 <h4>Chat Flow</h4>
@@ -3732,7 +3738,7 @@
             </article>
             <article class="sistema">
               <a class="sistema-img" href="img/vinikoos-tela.jpg" target="_blank" rel="noopener" aria-label="Ampliar a tela do Viniko OS">
-                <img src="img/vinikoos-tela.jpg" alt="Tela de pedidos do Viniko OS" width="1920" height="928" loading="lazy">
+                <img src="img/vinikoos-tela-1120.jpg" srcset="img/vinikoos-tela-640.jpg 640w, img/vinikoos-tela-1120.jpg 1120w, img/vinikoos-tela.jpg 1920w" sizes="(max-width: 860px) calc(100vw - 66px), 550px" alt="Tela de pedidos do Viniko OS" width="1920" height="928" loading="lazy">
               </a>
               <div class="sistema-topo">
                 <h4>Viniko OS</h4>
